@@ -1,5 +1,10 @@
 return {
-  { "f-person/git-blame.nvim" },
+  {
+    "f-person/git-blame.nvim",
+    opts = {
+      enabled = false,
+    },
+  },
   {
     "NeogitOrg/neogit",
     dependencies = { "nvim-lua/plenary.nvim", "esmuellert/codediff.nvim" },

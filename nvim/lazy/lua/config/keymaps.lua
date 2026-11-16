@@ -157,9 +157,7 @@ end, { desc = "Neogit (root)" })
 vim.keymap.set("n", "<leader>gs", vim.cmd.Git, { desc = "Git status" })
 
 -- Toggle blame
-vim.keymap.set("n", "<leader>gb", vim.cmd.GitBlameToggle, { desc = "Git blame toggle" })
-local git_blame = require("gitblame")
-git_blame.disable()
+vim.keymap.set("n", "<leader>gb", "<cmd>GitBlameToggle<cr>", { desc = "Git blame toggle" })
 
 -- Toggle trouble
 vim.keymap.set("n", "<leader>Tt", vim.cmd.TroubleToggle, { desc = "Trouble toggle" })
@@ -191,34 +189,39 @@ vim.keymap.set("n", "<leader>fY", function()
   )
 end, { desc = "yazi (~)" })
 
+-- File preview terminals
+local function file_term(cmd, opts)
+  local name = vim.api.nvim_buf_get_name(0)
+  if name == "" then
+    return vim.notify("Buffer has no file name", vim.log.levels.WARN)
+  end
+  local full_cmd = vim.deepcopy(cmd)
+  table.insert(full_cmd, name)
+  Snacks.terminal(
+    full_cmd,
+    vim.tbl_deep_extend("force", { esc_esc = false, ctrl_hjkl = false }, opts or {})
+  )
+end
+
 -- jless
 vim.keymap.set("n", "<leader>fj", function()
-  local name = vim.api.nvim_buf_get_name(0)
-  Snacks.terminal(
-    { "jless", "-r", "-m", "line", name },
-    { esc_esc = false, ctrl_hjkl = false, size = { width = 1.0, height = 1.0 } }
-  )
+  file_term({ "jless", "-r", "-m", "line" }, { size = { width = 1.0, height = 1.0 } })
 end, { desc = "jless" })
+
 -- json fx
 vim.keymap.set("n", "<leader>fJ", function()
-  local name = vim.api.nvim_buf_get_name(0)
-  Snacks.terminal({ "fx", name }, { esc_esc = false, ctrl_hjkl = false, size = { width = 1.0, height = 1.0 } })
+  file_term({ "fx" }, { size = { width = 1.0, height = 1.0 } })
 end, { desc = "fx" })
 
 -- lnav
 vim.keymap.set("n", "<leader>fl", function()
-  -- local name = string.gsub(vim.api.nvim_buf_get_name(0), vim.uv.cwd(), "")
-  local name = vim.api.nvim_buf_get_name(0)
-  Snacks.terminal({ "lnav", name }, { esc_esc = false, ctrl_hjkl = false, size = { width = 1.0, height = 1.0 } })
+  file_term({ "lnav" }, { size = { width = 1.0, height = 1.0 } })
 end, { desc = "lnav" })
 
 -- glow
 vim.keymap.set("n", "<leader>fm", function()
-  local name = vim.api.nvim_buf_get_name(0)
-  Snacks.terminal(
-    { "glow", "-p", name, "-w", tostring(math.floor(vim.api.nvim_win_get_width(0) * 0.7)) },
-    { esc_esc = false, ctrl_hjkl = false, size = { width = 0.7, height = 0.7 } }
-  )
+  local width = tostring(math.floor(vim.api.nvim_win_get_width(0) * 0.7))
+  file_term({ "glow", "-p", "-w", width }, { size = { width = 0.7, height = 0.7 } })
 end, { desc = "glow preview" })
 
 -- minimap

@@ -11,9 +11,19 @@
 -- Periodically prune both listed buffers (when over cap) and ghost unlisted file buffers.
 local MAX_LISTED_BUFFERS = 150
 
+local function get_buf_option(buf, name)
+  local ok, val = pcall(vim.api.nvim_get_option_value, name, { buf = buf })
+  return ok and val or nil
+end
+
 local function trim_buffers(max_listed)
   -- Keep current buffer and anything visible in any window across all tabpages.
-  local keep = { [vim.api.nvim_get_current_buf()] = true }
+  local keep = {}
+  local ok_cur, cur = pcall(vim.api.nvim_get_current_buf)
+  if ok_cur then
+    keep[cur] = true
+  end
+
   for _, win in ipairs(vim.api.nvim_list_wins()) do
     local ok, buf = pcall(vim.api.nvim_win_get_buf, win)
     if ok then
@@ -22,19 +32,19 @@ local function trim_buffers(max_listed)
   end
 
   local function is_safe_to_delete(b)
-    return not keep[b]
-      and vim.api.nvim_buf_is_valid(b)
-      and vim.api.nvim_get_option_value("buftype", { buf = b }) == ""
-      and not vim.api.nvim_get_option_value("modified", { buf = b })
+    if keep[b] or not vim.api.nvim_buf_is_valid(b) then
+      return false
+    end
+    return get_buf_option(b, "buftype") == "" and get_buf_option(b, "modified") == false
   end
 
   local deleted = 0
 
   -- Pass 1: Prune unlisted named file buffers (LSP/picker scan ghosts)
   for _, b in ipairs(vim.api.nvim_list_bufs()) do
-    if not vim.api.nvim_get_option_value("buflisted", { buf = b }) then
-      local name = vim.api.nvim_buf_get_name(b)
-      if name ~= "" and is_safe_to_delete(b) then
+    if vim.api.nvim_buf_is_valid(b) and get_buf_option(b, "buflisted") == false then
+      local ok_name, name = pcall(vim.api.nvim_buf_get_name, b)
+      if ok_name and name ~= "" and is_safe_to_delete(b) then
         if pcall(vim.api.nvim_buf_delete, b, { force = true }) then
           deleted = deleted + 1
         end
@@ -42,10 +52,17 @@ local function trim_buffers(max_listed)
     end
   end
 
-  -- Pass 2: Prune listed buffers if above cap
+  -- Pass 2: Prune listed buffers if above cap (oldest LRU first, down to cap)
   local listed = vim.fn.getbufinfo({ buflisted = 1 })
-  if #listed >= max_listed then
+  if #listed > max_listed then
+    table.sort(listed, function(a, b)
+      return (a.lastused or 0) < (b.lastused or 0)
+    end)
+
     for _, info in ipairs(listed) do
+      if (#listed - deleted) <= max_listed then
+        break
+      end
       local b = info.bufnr
       if is_safe_to_delete(b) then
         if pcall(vim.api.nvim_buf_delete, b, { force = false }) then
@@ -72,6 +89,22 @@ end, 30000)
 -- Silently prunes preview overflow from fzf-lua searches and unlisted ghost
 -- buffers left behind by LSP workspace scans (e.g. marksman indexing markdown files).
 local trim_timer = vim.uv.new_timer()
-trim_timer:start(60000, 60000, function()
-  trim_buffers(MAX_LISTED_BUFFERS)
-end)
+if trim_timer then
+  trim_timer:start(
+    60000,
+    60000,
+    vim.schedule_wrap(function()
+      trim_buffers(MAX_LISTED_BUFFERS)
+    end)
+  )
+
+  vim.api.nvim_create_autocmd("VimLeavePre", {
+    group = vim.api.nvim_create_augroup("BufferGcCleanup", { clear = true }),
+    callback = function()
+      if trim_timer and not trim_timer:is_closing() then
+        trim_timer:stop()
+        trim_timer:close()
+      end
+    end,
+  })
+end
