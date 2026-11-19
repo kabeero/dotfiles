@@ -1,0 +1,158 @@
+# This is a demo config to showcase some of the most important commands.
+# It is meant to be changed and configured, as it is intentionally kept sparse.
+# For a (much) more advanced configuration example see my dotfiles:
+# https://github.com/FelixKratz/dotfiles
+
+PLUGIN_DIR="$CONFIG_DIR/plugins"
+
+##### Bar Appearance #####
+# Configuring the general appearance of the bar.
+# These are only some of the options available. For all options see:
+# https://felixkratz.github.io/SketchyBar/config/bar
+# If you are looking for other colors, see the color picker:
+# https://felixkratz.github.io/SketchyBar/config/tricks#color-picker
+
+# 60 == retina notch with ~2px padding
+# > https://felixkratz.github.io/SketchyBar/config/bar
+bar_opts=(
+	position=top
+	notch_display_height=60
+	height=40
+	blur_radius=30
+	color=0x20000000
+)
+sketchybar --bar "${bar_opts[@]}"
+
+##### Changing Defaults #####
+# We now change some default values, which are applied to all further items.
+# For a full list of all available item properties see:
+# https://felixkratz.github.io/SketchyBar/config/items
+
+default=(
+  padding_left=6
+  padding_right=6
+  label.font="FiraCode Nerd Font:Regular:16.0"
+  icon.font="Symbols Nerd Font:Regular:20.0"
+  # icon.font="Hack Nerd Font:Bold:20.0"
+  # label.font="Hack Nerd Font:Bold:16.0"
+  icon.color=0xffffffff
+  label.color=0xffffffff
+  icon.padding_left=4
+  icon.padding_right=4
+  label.padding_left=4
+  label.padding_right=4
+)
+sketchybar --default "${default[@]}"
+
+##### Adding Mission Control Space Indicators #####
+# Let's add some mission control spaces:
+# https://felixkratz.github.io/SketchyBar/config/components#space----associate-mission-control-spaces-with-an-item
+# to indicate active and available mission control spaces.
+
+SPACE_ICONS=("1" "2" "3" "4" "5" "6" "7" "8" "9" "10")
+for i in "${!SPACE_ICONS[@]}"
+do
+  sid="$(($i+1))"
+  space=(
+    space="$sid"
+    icon="${SPACE_ICONS[i]}"
+    icon.padding_left=7
+    icon.padding_right=7
+    background.color=0x40ffffff
+    background.corner_radius=5
+    background.height=25
+    label.drawing=off
+    script="$PLUGIN_DIR/space.sh"
+    click_script="yabai -m space --focus $sid"
+  )
+  sketchybar --add space space."$sid" left --set space."$sid" "${space[@]}"
+done
+
+##### Adding Left Items #####
+# We add some regular items to the left side of the bar, where
+# only the properties deviating from the current defaults need to be set
+
+sketchybar --add item chevron left \
+           --set chevron icon= label.drawing=off \
+           --add item front_app left \
+           --set front_app icon.drawing=off script="$PLUGIN_DIR/front_app.sh" \
+           --subscribe front_app front_app_switched
+
+##### Adding Right Items #####
+# In the same way as the left items we can add items to the right side.
+# Additional position (e.g. center) are available, see:
+# https://felixkratz.github.io/SketchyBar/config/items#adding-items-to-sketchybar
+
+# Some items refresh on a fixed cycle, e.g. the clock runs its script once
+# every 10s. Other items respond to events they subscribe to, e.g. the
+# volume.sh script is only executed once an actual change in system audio
+# volume is registered. More info about the event system can be found here:
+# https://felixkratz.github.io/SketchyBar/config/events
+
+sketchybar --add item clock right \
+           --set clock update_freq=10 icon=  script="$PLUGIN_DIR/clock.sh" \
+           --add item volume right \
+           --set volume script="$PLUGIN_DIR/volume.sh" \
+           --subscribe volume volume_change \
+           --add item battery right \
+           --set battery update_freq=120 script="$PLUGIN_DIR/battery.sh" \
+           --subscribe battery system_woke power_source_change
+
+# Custom
+
+color_blue=0x800040a0
+color_pink=0x80a000a0
+color_yellow=0x80a0a000
+color_cyan=0x8000a0a0
+color_green=0x8040a000
+group_pad=4
+group_radius=8
+group_height=36
+
+sketchybar --add bracket spacesA space.1 space.2 \
+           --set         spacesA background.color=$color_blue \
+                                 background.padding_left=$group_pad  \
+                                 background.padding_right=$group_pad  \
+                                 background.corner_radius=$group_radius  \
+                                 background.height=$group_height
+
+sketchybar --add bracket spacesB space.3 space.4 \
+           --set         spacesB background.color=$color_pink \
+                                 background.padding_left=$group_pad  \
+                                 background.padding_right=$group_pad  \
+                                 background.corner_radius=$group_radius  \
+                                 background.height=$group_height
+
+sketchybar --add bracket spacesC space.5 space.6 \
+           --set         spacesC background.color=$color_cyan \
+                                 background.padding_left=$group_pad  \
+                                 background.padding_right=$group_pad  \
+                                 background.corner_radius=$group_radius  \
+                                 background.height=$group_height
+
+sketchybar --add bracket spacesD space.7 space.8 \
+           --set         spacesD background.color=$color_green \
+                                 background.padding_left=$group_pad  \
+                                 background.padding_right=$group_pad  \
+                                 background.corner_radius=$group_radius  \
+                                 background.height=$group_height
+
+# $ sketchybar --query default_menu_items
+# [
+#         "Control Center,Clock",
+#         "Control Center,BentoBox",
+#         "Control Center,Battery",
+#         "Control Center,AudioVideoModule",
+#         "Control Center,Sound",
+#         "Control Center,WiFi",
+#         "Control Center,Bluetooth",
+#         "Control Center,FocusModes",
+#         "TextInputMenuAgent,Item-0",
+#         "Control Center,NowPlaying",
+#         "Drata Agent,Item-0",
+#         "Ubersicht,Item-0",
+#         "zoom.us,Item-0"
+# ]
+
+##### Force all scripts to run the first time (never do this in a script) #####
+sketchybar --update

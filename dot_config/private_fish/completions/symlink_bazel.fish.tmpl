@@ -1,0 +1,2 @@
+{{- $bazel := joinPath .chezmoi.homeDir ".asdf/installs/bazel/8.2.1/lib/bazel/bin/bazel.fish" -}}
+{{- if stat $bazel }}{{ $bazel }}{{ end -}}

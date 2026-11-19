@@ -1,0 +1,95 @@
+# ---------------------------------------------------------------------------
+# Ignore non-dotfile repository root contents
+# ---------------------------------------------------------------------------
+LICENSE
+README.md
+_legacy
+home-manager
+nix
+nixpkgs
+tools
+
+# ---------------------------------------------------------------------------
+# macOS vs Linux desktop platform guards
+# ---------------------------------------------------------------------------
+{{- if ne .chezmoi.os "darwin" }}
+# Ignore macOS-only window managers, bars, input tools, and audio configs on non-Mac systems:
+.config/aerospace
+.config/karabiner
+.config/mpd
+.config/simplebar
+.config/sketchybar
+.config/skhd
+.config/yabai
+{{- end }}
+
+{{- if ne .chezmoi.os "linux" }}
+# Ignore Linux-specific shell, desktop/WM/compositor/tool configs on non-Linux systems:
+.Xdefaults
+.bashrc
+.eixrc
+.config/i3
+.config/i3status
+.config/hypr
+.config/kanshi
+.config/picom
+.config/compton
+.config/rofi
+.config/dunst
+.config/irssi
+.config/pipewire
+.config/ncmpcpp
+.config/redshift
+.config/gtk-2.0
+.config/gtk-3.0
+.config/kmonad
+{{- end }}
+
+# ---------------------------------------------------------------------------
+# State, history, session, cache, and template source files to NEVER sync:
+# ---------------------------------------------------------------------------
+
+# Shell history & variables
+.local/share/fish/**
+.config/fish/fish_variables
+.bash_history
+.zsh_history
+
+# Neovim state, sessions, swap, shada, package manager lock backups
+.local/state/nvim/**
+.local/share/nvim/**
+.config/nvim/.netrwhist
+.config/nvim/**/lazy-lock.json.bak
+.config/nvim/**/*.swp
+.config/nvim/**/*.swo
+
+# Vim netrw history
+.vim/.netrwhist
+
+# Ranger state and history
+.config/ranger/history
+.config/ranger/tagged
+.local/share/ranger/**
+
+# Yazi runtime & backups
+.config/yazi/keymap.toml-*
+.config/yazi/yazi.toml-*
+.local/state/yazi/**
+
+# Zellij backups, sessions, & unexpanded Stylix templates
+.config/zellij/*.bak*
+.config/zellij/*.default
+.config/zellij/layouts/*.stylix
+
+# Karabiner automatic backups
+.config/karabiner/automatic_backups/**
+
+# Tmux plugins runtime & resurrect sessions
+.tmux/resurrect/**
+.local/share/tmux/**
+
+# System & editor transient files
+**/.DS_Store
+**/*~
+**/*.bak
+**/*.tmp

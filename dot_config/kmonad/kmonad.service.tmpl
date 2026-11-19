@@ -1,0 +1,13 @@
+[Unit]
+Description=KMonad keybindings
+After=display-manager.service
+
+[Service]
+ExecStart=/opt/kmonad/kmonad {{ .chezmoi.homeDir }}/.config/kmonad/symbols.kmonad
+Restart=always
+User={{ .chezmoi.username }}
+# manually created kmonad:faq
+Group=uinput
+
+[Install]
+WantedBy=default.target
