@@ -1,0 +1,51 @@
+layout {
+    default_tab_template {
+        pane size=1 borderless=true {
+            plugin location="file:${HOME}/.config/zellij/plugins/zjstatus.wasm" {
+                hide_frame_for_single_pane "false"
+
+                format_left  "#[bg=#CAE7CA]{mode}#[fg=#424554,bg=#CAE7CA] 󱗿  {tabs}"
+                format_right "#[fg=#8C9086,bg=#CAE7CA]{session}#[fg=#424554,bg=#CAE7CA]  󱗿  {datetime}"
+                format_space "#[bg=#CAE7CA]"
+
+                mode_normal          "#[fg=#111111,bg=#CAE7CA,bold] {name} "
+                mode_locked          "#[bg=#111111,fg=#37A05F,bold] {name} "
+                mode_move            "#[fg=#333333,bg=#37C500,bold] {name} "
+                mode_resize          "#[fg=#333333,bg=#37C500,bold] {name} "
+                mode_scroll          "#[fg=#333333,bg=#37C500,bold] {name} "
+                mode_tmux            "#[fg=#333333,bg=#37E05F,bold] {name} "
+                mode_default_to_mode "tmux" // if not listed above, which color to use
+
+                tab_normal "#[bg=#D5F8D5,fg=#CAE7CA] #[bg=#D5F8D5,fg=#8C9086,bold] {name} {fullscreen_indicator}{floating_indicator}{sync_indicator} #[bg=#CAE7CA,fg=#D5F8D5]"
+                tab_active "#[bg=#A0FF92,fg=#CAE7CA] #[bg=#A0FF92,fg=#111111,bold] {name} {fullscreen_indicator}{floating_indicator}{sync_indicator} #[bg=#CAE7CA,fg=#A0FF92]"
+
+                tab_floating_indicator   "󰉈 "
+                tab_fullscreen_indicator "□ "
+                tab_sync_indicator       " "
+
+                // limit tab display count
+                tab_display_count         "8"  // limit to showing 8 tabs
+                tab_truncate_start_format "#[fg=red,bg=#A7A7EA] < +{count} ..."
+                tab_truncate_end_format   "#[fg=red,bg=#A7A7EA] ... +{count} >"
+
+                datetime          "#[fg=#9399B2,bg=#CAE7CA]{format}"
+                datetime_format   "%H:%M"
+                datetime_timezone "America/Los_Angeles"
+
+                // custom commands
+                command_kubectx_command  "kubectx -c"
+                command_kubectx_format   "#[fg=#8C9086,bg=#CAE7CA,italic] {stdout}"
+                command_kubectx_interval "2"
+
+                command_kubens_command  "kubens -c"
+                command_kubens_format   "#[fg=#8C9086,bg=#CAE7CA]{stdout} "
+                command_kubens_interval "2"
+
+                notification_format_unread           "#[fg=#89B4FA,bg=#A7A7EA,blink]  #[fg=#89B4FA,bg=#A7A7EA] {message} "
+                notification_format_no_notifications "#[fg=#89B4FA,bg=#A7A7EA,dim]   "
+                notification_show_interval           "10"
+            }
+        }
+        children
+    }
+}
