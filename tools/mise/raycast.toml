@@ -1,0 +1,13 @@
+# Raycast v1 pinned via mise's macos-app bootstrap manager.
+# Homebrew's `raycast` cask upgraded to v2 on macOS 26 (Tahoe) / Apple Silicon;
+# this keeps Raycast pinned to the official v1 Apple Silicon release instead.
+#
+# Apply with:
+#   mise bootstrap packages apply macos-app:raycast
+
+[bootstrap.packages."macos-app:raycast"]
+version = "1.104.39"
+url = "https://releases.raycast.com/releases/{{version}}/download?build=arm"
+sha256 = "a930acb03fa104c2d9e13f9a564088d76baafade2344691b9af90a198511b5dc"
+artifact = "Raycast.app"
+os = "macos/arm64"
