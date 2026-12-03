@@ -1,43 +1,48 @@
-# dotfiles and desktop config
+# dotfiles
 
-## Setup
+Personal configuration files and NixOS system definitions for Linux and macOS, managed with [chezmoi](https://www.chezmoi.io/) and [Nix flakes](https://nixos.org/).
 
-- window manager: [plasma (kde5)](https://wiki.gentoo.org/wiki/KDE) with [i3wm](https://i3wm.org/docs/userguide.html)
-- login manager: sddm
-- compsition manager: compton
-- terminal: [urxvt](https://wiki.archlinux.org/index.php/Rxvt-unicode)
-- fonts: dina, google droid sans, adobe source code sans/serif
-- background changers: feh / nitrogen
-- audio: [pulseaudio](https://wiki.archlinux.org/index.php/PulseAudio) and [mpd](https://wiki.archlinux.org/index.php/Music_Player_Daemon/Tips_and_tricks#Local_(with_separate_mpd_user))
-- init: [systemd](https://access.redhat.com/articles/systemd-cheat-sheet)
+## Layout
 
-## Misc Commands
+| Path | Purpose |
+| --- | --- |
+| `dot_config/`, `dot_*` | Dotfiles managed by chezmoi (OS-guarded via `.chezmoiignore.tmpl` for `darwin` and `linux`) |
+| `nix/` | NixOS flake (`machines/` for `fluo`, `navi`, `nebula`; shared `system/` & `home/` modules with Stylix + Home Manager) |
+| `home-manager/` | Standalone Home Manager flake |
+| `nixpkgs/` | Custom Nix packages (e.g. `hypr-i3-move`) |
+| `tools/` | Non-chezmoi helper configs (macOS sudoers/text substitutions, `mise`, Obsidian, Vimium, etc.) |
+| `_legacy/` | Archived older configs |
 
-```markdown
-$ xset m 1/4 1
+## Stack
 
-$ systemctl suspend
+- **Shell & CLI:** `fish`, `starship`, `mise`, `git` (`delta`), `yazi`, `tmux`, `zellij`
+- **Terminal & Editors:** `kitty`, `neovim`, `zed`, `opencode`
+- **Linux (NixOS):** Hyprland (`hy3`, `hyprlock`, `kanshi`, `awww`), SDDM, PipeWire, Stylix
+- **macOS:** `yabai` + `skhd` / `aerospace`, `sketchybar`, `karabiner`
 
-$ journalctl -xfu sshd
+## Usage
+
+### Dotfiles (chezmoi)
+
+```sh
+# Bootstrap a new machine
+chezmoi init --apply kabeero
+
+# Preview and apply changes from a local clone
+chezmoi diff
+chezmoi apply
 ```
 
-## References
+### NixOS
 
-UI: based on this post / github
+```sh
+# Rebuild and switch for a host (fluo, navi, nebula)
+sudo nixos-rebuild switch --flake ./nix#<host>
 
-https://www.reddit.com/r/unixporn/comments/64mihc/i3_kde_plasma_a_match_made_in_heaven/
+# Update flake inputs
+nix flake update --flake ./nix
+```
 
-https://i3wm.org/docs/userguide.html
+## License
 
-second link will get mpd to show as a volume slider in pavucontrol
-
-https://wiki.archlinux.org/index.php/PulseAudio
-
-https://wiki.archlinux.org/index.php/PulseAudio#Music_Player_Daemon_(MPD)
-
-
-gentoo kernel config
-
-https://wiki.gentoo.org/wiki/Power_management/Processor
-
-https://wiki.gentoo.org/wiki/AMDGPU
+Licensed under the [MIT License](LICENSE). Vendored third-party plugins and templates retain their respective licenses.
