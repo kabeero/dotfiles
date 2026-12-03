@@ -14,7 +14,6 @@ let
 in
 {
   imports = [
-    inputs.avenir.nixosModules.default
     inputs.home-manager.nixosModules.home-manager
     inputs.stylix.nixosModules.default
   ];
@@ -336,6 +335,9 @@ in
   ];
 
   fonts.packages = with pkgs; [
+    dm-sans
+    figtree
+    jost
     nerd-fonts.fira-code
     nerd-fonts.geist-mono
     nerd-fonts.hack
@@ -344,6 +346,8 @@ in
     nerd-fonts.lilex
     nerd-fonts.symbols-only
     nerd-fonts.victor-mono
+    nunito-sans
+    (callPackage ./fonts/outfit.nix { })
   ];
 
   fonts.fontDir.enable = true;
@@ -404,8 +408,8 @@ in
       name = "DejaVu Serif";
     };
     sansSerif = {
-      package = dejavu_fonts;
-      name = "DejaVu Sans";
+      package = dm-sans;
+      name = "DM Sans";
     };
     emoji = {
       package = nerd-fonts.symbols-only;
