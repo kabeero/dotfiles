@@ -31,18 +31,34 @@ osascript -e 'tell application id "tracesOf.Uebersicht" to refresh'
 # ╰───────────────╯
 
 # https://www.jeantinland.com/toolbox/simple-bar-server/documentation/yabai/
-yabai -m signal --add event=window_focused action="curl http://localhost:7776/yabai/spaces/refresh && curl http://localhost:7776/yabai/windows/refresh" label="Refresh simple-bar spaces & windows when focused application changes"
-yabai -m signal --add event=window_resized action="curl http://localhost:7776/yabai/spaces/refresh && curl http://localhost:7776/yabai/windows/refresh" label="Refresh simple-bar spaces & windows when a window is resized"
-yabai -m signal --add event=window_destroyed action="curl http://localhost:7776/yabai/spaces/refresh && curl http://localhost:7776/yabai/windows/refresh" label="Refresh simple-ba spaces & windows when an application window is closed"
-yabai -m signal --add event=space_changed action="curl http://localhost:7776/yabai/spaces/refresh && curl http://localhost:7776/yabai/windows/refresh" label="Refresh simple-bar spaces & windows on space change"
-yabai -m signal --add event=display_changed action="curl http://localhost:7776/yabai/spaces/refresh && curl http://localhost:7776/yabai/windows/refresh" label="Refresh simple-bar spaces & windows on display focus change"
-yabai -m signal --add event=window_title_changed action="curl http://localhost:7776/yabai/spaces/refresh && curl http://localhost:7776/yabai/windows/refresh" label="Refresh simple-bar spaces & windows when current window title changes"
-yabai -m signal --add event=space_destroyed action="curl http://localhost:7776/yabai/spaces/refresh && curl http://localhost:7776/yabai/windows/refresh" label="Refresh simple-bar spaces & windows on space removal"
-yabai -m signal --add event=space_created action="curl http://localhost:7776/yabai/spaces/refresh && curl http://localhost:7776/yabai/windows/refresh" label="Refresh simple-bar spaces & windows on space creation"
-yabai -m signal --add event=application_activated action="curl http://localhost:7776/yabai/spaces/refresh && curl http://localhost:7776/yabai/windows/refresh" label="Refresh simple-bar spaces & windows when application is activated"
-yabai -m signal --add event=display_added action="curl http://localhost:7776/yabai/displays/refresh" label="Refresh simple-bar displays when a new dispay is added"
-yabai -m signal --add event=display_removed action="curl http://localhost:7776/yabai/displays/refresh" label="Refresh simple-bar displays when a dispay is removed"
-yabai -m signal --add event=display_moved action="curl http://localhost:7776/yabai/displays/refresh" label="Refresh simple-bar displays when a dispay is moved"
+# (old)
+# yabai -m signal --add event=window_focused action="curl -sS -o /dev/null http://localhost:7776/yabai/spaces/refresh && curl -sS -o /dev/null http://localhost:7776/yabai/windows/refresh" label="Refresh simple-bar spaces & windows when focused application changes"
+# yabai -m signal --add event=window_resized action="curl -sS -o /dev/null http://localhost:7776/yabai/spaces/refresh && curl -sS -o /dev/null http://localhost:7776/yabai/windows/refresh" label="Refresh simple-bar spaces & windows when a window is resized"
+# yabai -m signal --add event=window_destroyed action="curl -sS -o /dev/null http://localhost:7776/yabai/spaces/refresh && curl -sS -o /dev/null http://localhost:7776/yabai/windows/refresh" label="Refresh simple-ba spaces & windows when an application window is closed"
+# yabai -m signal --add event=space_changed action="curl -sS -o /dev/null http://localhost:7776/yabai/spaces/refresh && curl -sS -o /dev/null http://localhost:7776/yabai/windows/refresh" label="Refresh simple-bar spaces & windows on space change"
+# yabai -m signal --add event=display_changed action="curl -sS -o /dev/null http://localhost:7776/yabai/spaces/refresh && curl -sS -o /dev/null http://localhost:7776/yabai/windows/refresh" label="Refresh simple-bar spaces & windows on display focus change"
+# yabai -m signal --add event=window_title_changed action="curl -sS -o /dev/null http://localhost:7776/yabai/spaces/refresh && curl -sS -o /dev/null http://localhost:7776/yabai/windows/refresh" label="Refresh simple-bar spaces & windows when current window title changes"
+# yabai -m signal --add event=space_destroyed action="curl -sS -o /dev/null http://localhost:7776/yabai/spaces/refresh && curl -sS -o /dev/null http://localhost:7776/yabai/windows/refresh" label="Refresh simple-bar spaces & windows on space removal"
+# yabai -m signal --add event=space_created action="curl -sS -o /dev/null http://localhost:7776/yabai/spaces/refresh && curl -sS -o /dev/null http://localhost:7776/yabai/windows/refresh" label="Refresh simple-bar spaces & windows on space creation"
+# yabai -m signal --add event=application_activated action="curl -sS -o /dev/null http://localhost:7776/yabai/spaces/refresh && curl -sS -o /dev/null http://localhost:7776/yabai/windows/refresh" label="Refresh simple-bar spaces & windows when application is activated"
+# yabai -m signal --add event=display_added action="curl -sS -o /dev/null http://localhost:7776/yabai/displays/refresh" label="Refresh simple-bar displays when a new dispay is added"
+# yabai -m signal --add event=display_removed action="curl -sS -o /dev/null http://localhost:7776/yabai/displays/refresh" label="Refresh simple-bar displays when a dispay is removed"
+# yabai -m signal --add event=display_moved action="curl -sS -o /dev/null http://localhost:7776/yabai/displays/refresh" label="Refresh simple-bar displays when a dispay is moved"
+
+# New: one helper script handles the server being down (see ~/.config/yabai/sb-refresh)
+SB="$HOME/.config/yabai/sb-refresh"
+yabai -m signal --add event=window_focused        action="$SB spaces windows" label="simple-bar: window focused"
+yabai -m signal --add event=window_resized        action="$SB spaces windows" label="simple-bar: window resized"
+yabai -m signal --add event=window_destroyed      action="$SB spaces windows" label="simple-bar: window destroyed"
+yabai -m signal --add event=window_title_changed  action="$SB spaces windows" label="simple-bar: window title changed"
+yabai -m signal --add event=application_activated action="$SB spaces windows" label="simple-bar: app activated"
+yabai -m signal --add event=space_changed         action="$SB spaces windows" label="simple-bar: space changed"
+yabai -m signal --add event=space_created         action="$SB spaces windows" label="simple-bar: space created"
+yabai -m signal --add event=space_destroyed       action="$SB spaces windows" label="simple-bar: space destroyed"
+yabai -m signal --add event=display_changed       action="$SB spaces windows" label="simple-bar: display changed"
+yabai -m signal --add event=display_added         action="$SB displays"       label="simple-bar: display added"
+yabai -m signal --add event=display_removed       action="$SB displays"       label="simple-bar: display removed"
+yabai -m signal --add event=display_moved         action="$SB displays"       label="simple-bar: display moved"
 
 ###########################
 #  Window modifications
