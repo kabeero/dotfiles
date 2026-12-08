@@ -30,7 +30,8 @@ layout {
         // style: plain
         format_left   " #[fg=$maroon,bg=none,bold] {session}  {tabs}"
 
-        format_right  "{mode} {datetime}"
+        // format_right  "{mode} {pipe_git} {command_clock}"
+        format_right  "{mode} {command_clock}"
 
         // format_space  ""
 
@@ -80,14 +81,20 @@ layout {
         tab_fullscreen_indicator " 󰊓"
         tab_floating_indicator   " 󰹙"
 
-        command_git_branch_command     "git rev-parse --abbrev-ref HEAD"
-        command_git_branch_format      "#[fg=blue] {stdout} "
-        command_git_branch_interval    "10"
-        command_git_branch_rendermode  "static"
+        // works, but title bar is updated when pane has activity, not always up to date
+        // pipe_git_format          "#[fg=$magenta] {output} "
+        // pipe_git_rendermode      "static"
 
-        datetime          "#[fg=$gray3,bold] {format} "
-        datetime_format   "%H:%M"
-        datetime_timezone "America/Los_Angeles"
+        // built-in datetime macro (use with {datetime})
+        datetime                 "#[fg=$gray3,bold] {format} "
+        datetime_format          "%H:%M"
+        datetime_timezone        "America/Chicago"
+
+        // custom timestamp (use with {command_clock})
+        command_clock_command    "date +%H:%M"
+        command_clock_format     "#[fg=$gray3,bold] {stdout} "
+        command_clock_interval   "30"
+        command_clock_rendermode "static"
       }
     }
     children
