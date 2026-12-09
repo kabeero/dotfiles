@@ -17,14 +17,19 @@
     "command.palette.show": "ctrl+p,<leader>p",
     "help.show": "none",
     "docs.open": "none",
-    "opencode.settings": ["<leader>:", "<leader>comma"],
+    "opencode.settings": [
+      "<leader>:"
+    ],
     "prompt.editor": "<leader>e",
     "theme.switch": "<leader>v,<leader>c",
     "theme.switch_mode": "none",
     "theme.mode.lock": "none",
     "session.sidebar.toggle": "<leader>b",
     "terminal.toggle": "<leader>/",
-    "diff.open": ["<leader>\\", "<leader>|"],
+    "diff.open": [
+      "<leader>\\",
+      "<leader>|"
+    ],
     "session.toggle.scrollbar": "none",
     "opencode.status": "<leader>s",
     "session.export": "<leader>x",
@@ -152,12 +157,13 @@
   },
   "session": {
     "sidebar": "hide",
-    "scrollbar": false,
-    "thinking": "hide"
+    "scrollbar": true,
+    "thinking": "hide",
+    "submit_scroll": "keep"
   },
   "animations": true,
   "tabs": {
     "layout": "vertical",
-    "indicators": "numbers"
+    "indicators": "status"
   }
 }
