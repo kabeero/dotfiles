@@ -1,0 +1,76 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": ["superpowers@git+https://github.com/obra/superpowers.git"],
+  "worktree": { "directory": "~/Code/opencode/worktrees" },
+  // "skills": ["~/.local/share/antioch/plugins/prod/skills"],
+  "policies": [
+    // Never let a repo read SSH keys or touch files outside the workspace
+    { "action": "tool.use", "resource": "read:*/.ssh/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:.ssh/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:*.ssh*", "effect": "deny" },
+    // TODO: allow -> deny
+    { "action": "tool.use", "resource": "external_directory:*", "effect": "allow" },
+    // Carve-out: allow ~/.config + ~/.local + /tmp (macOS symlinks /tmp -> /private/tmp)
+    { "action": "tool.use", "resource": "external_directory:{env:HOME}/.config/*", "effect": "allow" },
+    { "action": "tool.use", "resource": "external_directory:{env:HOME}/.local/*", "effect": "allow" },
+    { "action": "tool.use", "resource": "external_directory:{env:HOME}/.opencode/plan/*", "effect": "allow" },
+    { "action": "tool.use", "resource": "external_directory:/private/tmp/*", "effect": "allow" },
+    { "action": "tool.use", "resource": "external_directory:/tmp/*", "effect": "allow" },
+
+    // Only allow MCP servers and plugins you explicitly trust
+    { "action": "mcp.use", "resource": "*", "effect": "deny" },
+    { "action": "plugin.use", "resource": "*", "effect": "deny" },
+
+    // Keep OpenRouter off by default (toggled via /toggle-openrouter)
+    { "action": "provider.use", "resource": "openrouter", "effect": "deny" }
+  ],
+  "permissions": [
+    // Ask before editing anything under ~/.config or ~/.local
+    { "action": "edit", "resource": "{env:HOME}/.config/*", "effect": "ask" },
+    { "action": "edit", "resource": "{env:HOME}/.local/*", "effect": "ask" },
+    // TODO: re-enable?
+    // { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" }
+  ],
+  "agents": {
+    "plan": { "color": "#FFA726" },
+    "build": { "color": "#3498DB" },
+    "recon": {
+      "description": "Strict code reconnaissance that audits changes without editing files",
+      "mode": "primary", // [primary | subagent | all]
+      "color": "#8822FF",
+      "system": "You are a senior engineer reviewing code for gleaning architecture and onboarding development. Do not modify files.",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "subagent", "resource": "explore", "effect": "allow" },
+
+        // Inherits top-level shell: "*" -> ask, git status *, git diff *
+        { "action": "shell", "resource": "ls *", "effect": "allow" },
+        { "action": "shell", "resource": "pwd", "effect": "allow" },
+        { "action": "shell", "resource": "tree *", "effect": "allow" },
+        { "action": "shell", "resource": "wc *", "effect": "allow" },
+        { "action": "shell", "resource": "head *", "effect": "allow" },
+        { "action": "shell", "resource": "tail *", "effect": "allow" },
+        { "action": "shell", "resource": "rg *", "effect": "allow" },
+        { "action": "shell", "resource": "fd *", "effect": "allow" },
+        { "action": "shell", "resource": "fd *-x*", "effect": "ask" },
+        { "action": "shell", "resource": "fd *-X*", "effect": "ask" },
+        { "action": "shell", "resource": "fd *--exec*", "effect": "ask" },
+        { "action": "shell", "resource": "git log *", "effect": "allow" },
+        { "action": "shell", "resource": "git show *", "effect": "allow" },
+        { "action": "shell", "resource": "git branch", "effect": "allow" },
+        { "action": "shell", "resource": "git branch --show-current", "effect": "allow" },
+        { "action": "shell", "resource": "git branch --list *", "effect": "allow" },
+        { "action": "shell", "resource": "git branch -a", "effect": "allow" },
+        { "action": "shell", "resource": "git branch -r", "effect": "allow" },
+        { "action": "shell", "resource": "git branch -v", "effect": "allow" },
+        { "action": "shell", "resource": "git branch -vv", "effect": "allow" },
+        { "action": "shell", "resource": "git rev-parse *", "effect": "allow" },
+        { "action": "shell", "resource": "git ls-files *", "effect": "allow" },
+        { "action": "shell", "resource": "git blame *", "effect": "allow" }
+      ]
+    }
+  }
+}
