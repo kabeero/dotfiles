@@ -19,11 +19,6 @@
 
     hyprland.url = "github:hyprwm/Hyprland?ref=v0.55.0";
 
-    hyprland-plugins = {
-      url = "github:hyprwm/hyprland-plugins?ref=v0.55.0";
-      inputs.hyprland.follows = "hyprland";
-    };
-
     hy3 = {
       url = "github:outfoxxed/hy3?ref=hl0.55.0";
       inputs.hyprland.follows = "hyprland";
@@ -32,6 +27,7 @@
     stylix = {
       url = "github:nix-community/stylix";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.tinted-schemes.follows = "tt-schemes";
     };
 
     tt-schemes = {
@@ -41,6 +37,9 @@
 
     zjstatus = {
       url = "github:dj95/zjstatus";
+      # Intentionally not following nixpkgs: zjstatus builds from source via crane/rust-overlay,
+      # so following nixpkgs triggers a full Rust/WASM rebuild on every nixpkgs update.
+      # inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
@@ -48,7 +47,6 @@
     {
       self,
       nixpkgs,
-      home-manager,
       ...
     }@inputs:
     {

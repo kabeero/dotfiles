@@ -54,6 +54,10 @@
       "kitty_mod+p>c>h" = "kitten hints --program @ --type hash";
       "kitty_mod+p>c>p" = "kitten hints --program @ --type path";
       "kitty_mod+p>c>u" = "kitten hints --program @";
+      "kitty_mod+p>y>l" = "kitten hints --program @ --type line";
+      "kitty_mod+p>y>h" = "kitten hints --program @ --type hash";
+      "kitty_mod+p>y>p" = "kitten hints --program @ --type path";
+      "kitty_mod+p>y>u" = "kitten hints --program @";
       "kitty_mod+a>m" = "set_background_opacity +0.05";
       "kitty_mod+a>l" = "set_background_opacity -0.05";
     };

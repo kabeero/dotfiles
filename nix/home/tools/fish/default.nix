@@ -20,7 +20,6 @@
       l1 = "ls -1";
       ll = "ls -l --icons --git";
       r = "ranger";
-      y = "yazi";
       v = "nvim";
       vim = "nvim";
       vimdiff = "nvim -d";

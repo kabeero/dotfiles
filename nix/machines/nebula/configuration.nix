@@ -35,11 +35,10 @@
   hardware.nvidia-container-toolkit.enable = true;
 
   environment.systemPackages = with pkgs; [
-    btop
     docker-compose
     gum
     kmonad
-    nvtopPackages.nvidia
+    nvtop
     virt-manager
   ];
 

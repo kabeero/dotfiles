@@ -14,9 +14,7 @@
   networking.hostName = "fluo";
 
   environment.systemPackages = with pkgs; [
-    btop
     gum
-    hypridle
     hyprpaper
     hyprsysteminfo
     kmonad

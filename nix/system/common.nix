@@ -25,10 +25,6 @@ in
     (final: prev: {
       hyprland = inputs.hyprland.packages.${prev.stdenv.hostPlatform.system}.hyprland;
     })
-    (final: prev: {
-      hyprland-plugins =
-        inputs.hyprland-plugins.packages.${prev.stdenv.hostPlatform.system}.hyprland-plugins;
-    })
   ];
 
   boot.loader.systemd-boot.enable = true;
@@ -36,7 +32,6 @@ in
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  boot.initrd.systemd.enable = true;
   security.tpm2.enable = true;
 
   networking.networkmanager.enable = true;
@@ -130,7 +125,7 @@ in
     };
   };
 
-  time.timeZone = "America/Los_Angeles";
+  time.timeZone = "America/Chicago";
 
   i18n.defaultLocale = "en_US.UTF-8";
   i18n.extraLocaleSettings = {
@@ -238,6 +233,7 @@ in
 
   environment.systemPackages = with pkgs; [
     android-tools
+    antigravity-cli
     awscli2
     awww
     bat
@@ -246,6 +242,7 @@ in
     brightnessctl
     bun
     calibre
+    chezmoi
     curl
     delta
     distrobox
@@ -257,7 +254,6 @@ in
     fzf
     gcc
     gitFull
-    git-lfs
     gitui
     glmark2
     gnumake
@@ -265,14 +261,12 @@ in
     grimblast
     htop
     hyprviz
-    inkscape
+    inkscape-with-extensions
     inotify-tools
     jq
     jujutsu
     k9s
-    kanshi
     kicad
-    kitty
     kubectl
     lazyjj
     luarocks
@@ -307,7 +301,6 @@ in
     socat
     sshfs
     ssm-session-manager-plugin
-    starship
     swappy
     tailscale
     telegram-desktop
@@ -322,14 +315,10 @@ in
     wireguard-tools
     wl-clipboard
     wlogout
-    wlsunset
     wofi
-    yazi
     yq
     yt-dlp
     zathura
-    zed-editor
-    zellij
     zig
     zoxide
   ];
@@ -401,6 +390,10 @@ in
 
   stylix.enable = true;
   stylix.autoEnable = true;
+  # Temporary until upstream stylix bumps stylix/release.nix from 26.11 to 27.05
+  stylix.enableReleaseChecks = false;
+  # Prevent stylix's gtksourceview overlay from invalidating cache.nixos.org for inkscape
+  stylix.targets.gtksourceview.enable = false;
 
   stylix.fonts = with pkgs; {
     serif = {

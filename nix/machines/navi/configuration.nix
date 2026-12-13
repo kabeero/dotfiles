@@ -36,11 +36,9 @@
 
   environment.systemPackages = with pkgs; [
     android-studio-full
-    btop-rocm
     cargo
     clang
     cmake
-    fastfetch
     file
     gvisor
     imv
