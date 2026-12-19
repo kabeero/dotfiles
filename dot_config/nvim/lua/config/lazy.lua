@@ -41,7 +41,7 @@ require("lazy").setup({
   },
   -- install = { colorscheme = { "tokyonight" } },
   lockfile = vim.fn.stdpath("data") .. "/lazy-lock.json",
-  checker = { enabled = true }, -- automatically check for plugin updates
+  checker = { enabled = false }, -- run :Lazy check manually instead of spawning git on startup
   performance = {
     rtp = {
       -- disable some rtp plugins
