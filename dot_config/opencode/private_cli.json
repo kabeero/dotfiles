@@ -1,9 +1,18 @@
 {
   "$schema": "https://opencode.ai/v2/cli.json",
-  "theme": {
-    "name": "cursor",
-    "mode": "system"
+  "experimental": { "new-designs": false },
+  "leader": { "timeout": 2000 },
+  "diffs": { "source": "turn", "wrap": "word" },
+  "session": {
+    "sidebar": "hide",
+    "scrollbar": true,
+    "thinking": "hide",
+    "submit_scroll": "keep",
+    "verbosity": "medium"
   },
+  "animations": true,
+  "tabs": { "layout": "horizontal", "indicators": "status" },
+  "theme": { "name": "cursor", "mode": "system" },
   "keybinds": {
     "leader": "ctrl+b",
     "app.exit": "<leader>q",
@@ -17,19 +26,14 @@
     "command.palette.show": "ctrl+p,<leader>p",
     "help.show": "none",
     "docs.open": "none",
-    "opencode.settings": [
-      "<leader>:"
-    ],
+    "opencode.settings": ["<leader>:"],
     "prompt.editor": "<leader>e",
     "theme.switch": "<leader>v,<leader>c",
     "theme.switch_mode": "none",
     "theme.mode.lock": "none",
     "session.sidebar.toggle": "<leader>b",
     "terminal.toggle": "<leader>/",
-    "diff.open": [
-      "<leader>\\",
-      "<leader>|"
-    ],
+    "diff.open": ["<leader>\\", "<leader>|"],
     "session.toggle.scrollbar": "none",
     "opencode.status": "<leader>s",
     "session.export": "<leader>x",
@@ -88,10 +92,7 @@
     "prompt.stash.pop": "none",
     "prompt.stash.list": "none",
     "prompt.clear": "none",
-    "prompt.paste": {
-      "key": "ctrl+v",
-      "preventDefault": false
-    },
+    "prompt.paste": { "key": "ctrl+v", "preventDefault": false },
     "input.submit": "return",
     "input.newline": "shift+return,ctrl+return,alt+return,ctrl+j",
     "input.move.left": "left",
@@ -147,23 +148,5 @@
     "dialog.mcp.toggle": "space",
     "terminal.suspend": "ctrl+z",
     "terminal.title.toggle": "none"
-  },
-  "leader": {
-    "timeout": 2000
-  },
-  "diffs": {
-    "source": "turn",
-    "wrap": "word"
-  },
-  "session": {
-    "sidebar": "hide",
-    "scrollbar": true,
-    "thinking": "hide",
-    "submit_scroll": "keep"
-  },
-  "animations": true,
-  "tabs": {
-    "layout": "vertical",
-    "indicators": "status"
   }
 }
