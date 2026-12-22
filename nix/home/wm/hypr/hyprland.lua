@@ -272,16 +272,6 @@ hl.monitor({
 	scale = "auto",
 })
 
--- hl.plugin("hyprbars", function()
---     bar_height = 20,
---     on_double_click = "hyprctl dispatch fullscreen 1",
--- end)
-
--- hl.plugin("hyprscrolling", function()
---     column_width = 0.90,
---     fullscreen_on_one_column = true,
--- end)
-
 hl.window_rule({
 	name = "match_class_kitty",
 	match = {
@@ -291,12 +281,8 @@ hl.window_rule({
 })
 
 -- Autostart
+-- (plugins are loaded by home-manager from `wayland.windowManager.hyprland.plugins`)
 hl.on("hyprland.start", function()
-	hl.exec_cmd("hyprctl plugin load /nix/store/yjhaz78n7hcax04wjcmpcjyv3x91966p-hyprexpo-0.1/lib/libhyprexpo.so")
-	hl.exec_cmd(
-		"hyprctl plugin load /nix/store/scm1hanl4vs8dz9zh7lngmakfxks8hla-hyprscrolling-0.1/lib/libhyprscrolling.so"
-	)
-	hl.exec_cmd("hyprctl plugin load /nix/store/vqfzfhmhcgbbwqll23csgxyhbqbnmpzf-hy3-hl0.53.0/lib/libhy3.so")
 	hl.exec_cmd("hypridle")
 	hl.exec_cmd("waybar")
 end)

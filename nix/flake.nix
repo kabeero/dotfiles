@@ -50,6 +50,10 @@
       ...
     }@inputs:
     {
+      overlays.default = final: prev: {
+        hypr-i3-move = final.callPackage ./pkgs/hypr-i3-move { };
+      };
+
       nixosConfigurations = {
         fluo = nixpkgs.lib.nixosSystem {
           specialArgs = { inherit inputs; };
