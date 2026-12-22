@@ -197,10 +197,7 @@ local function file_term(cmd, opts)
   end
   local full_cmd = vim.deepcopy(cmd)
   table.insert(full_cmd, name)
-  Snacks.terminal(
-    full_cmd,
-    vim.tbl_deep_extend("force", { esc_esc = false, ctrl_hjkl = false }, opts or {})
-  )
+  Snacks.terminal(full_cmd, vim.tbl_deep_extend("force", { esc_esc = false, ctrl_hjkl = false }, opts or {}))
 end
 
 -- jless
@@ -235,8 +232,16 @@ vim.keymap.set("n", "<leader>wp", "<cmd>Neominimap toggle<cr>", { desc = "Toggle
 
 -- Zen
 vim.keymap.set("n", "<leader>wz", function()
-  Snacks.zen()
+  Snacks.toggle.zen()
 end, { desc = "Toggle Zen mode" })
 
 -- transparent bg
-vim.keymap.set("n", "<leader>ut", "<cmd>TransparentToggle<cr>", { desc = "Toggle transparency" })
+Snacks.toggle({
+  name = "Toggle Transparency",
+  get = function()
+    return vim.g.transparent_enabled
+  end,
+  set = function()
+    vim.cmd("TransparentToggle")
+  end,
+}):map("<leader>ut")
