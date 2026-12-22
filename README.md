@@ -8,7 +8,7 @@ Personal configuration files and NixOS system definitions for Linux and macOS, m
 | --- | --- |
 | `dot_config/`, `dot_*` | Dotfiles managed by chezmoi (OS-guarded via `.chezmoiignore.tmpl` for `darwin` and `linux`) |
 | `nix/` | NixOS flake (`machines/` for `fluo`, `navi`, `nebula`; shared `system/` & `home/` modules with Stylix + Home Manager; custom packages in `pkgs/`, e.g. `hypr-i3-move`) |
-| `tools/` | Non-chezmoi helper configs (macOS sudoers/text substitutions, `mise`, Obsidian, Vimium, etc.) |
+| `tools/` | Non-chezmoi helper configs (macOS sudoers/text substitutions, Obsidian, Vimium, etc.) |
 | `_legacy/` | Archived older configs |
 
 ## Stack

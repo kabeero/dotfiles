@@ -1,0 +1,18 @@
+[settings]
+idiomatic_version_file_enable_tools = ["terraform"]
+
+[tools]
+actionlint = "1.7.12"
+bazel = "8"
+bazelisk = "latest"
+elixir = "latest"
+erlang = "28.0.1"
+helm = "latest"
+java = "17.0.2"
+jq = "latest"
+krew = "latest"
+maven = "3.9.11"
+opencode = { version = "latest", allow_builds = ["@opencode/cli"] }
+packer = "latest"
+shellcheck = "0.11.0"
+terraform = "latest"
