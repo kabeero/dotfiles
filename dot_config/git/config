@@ -13,6 +13,7 @@
     s   = status
     cleanup-check = "!git branch --merged | grep -v \"\\*\" | grep -E -v \"(main|master|dev)\" | xargs -n 1 echo git branch -d"
     cleanup = "!git branch --merged | grep -v \"\\*\" | grep -E -v \"(main|master|dev)\" | xargs -n 1 git branch -d"
+	pushf = push --force-with-lease --force-if-includes
 
 [init]
     defaultBranch = main
@@ -55,13 +56,3 @@
     smudge = git-lfs smudge -- %f
     process = git-lfs filter-process
     required = true
-
-; for homebrew
-; > https://github.com/poolsideai/homebrew-poolsi-de
-[url "git@github.com:poolsideai"]
-    insteadOf = https://github.com/poolsideai
-
-# [http]
-# 	sslCAInfo = /Users/mkgz/Code/debug/git-ssl/gitea/certs/certificates/local/localhost/localhost.crt
-[beads]
-	role = maintainer

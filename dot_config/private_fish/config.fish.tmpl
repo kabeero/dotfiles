@@ -225,6 +225,30 @@ function gpr
     end
 end
 
+function opencode-safe --wraps=opencode
+    OPENCODE_DISABLE_PROJECT_CONFIG=1 OPENCODE_DISABLE_CLAUDE_CODE=1 opencode $argv
+end
+
+function opencode-lite --wraps=opencode
+    OPENCODE_CLI_CONFIG_CONTENT='{"tabs":{"mode":"off"},"session":{"sidebar":"hide"},"keybinds":{"app.exit":["<leader>q","ctrl+q","ctrl+x"]}}' opencode $argv
+end
+
+## fish x zellij: title bar @ current branch
+# function __zj_git_branch --on-event fish_prompt
+#     set -q ZELLIJ; or return
+#     set -l b (git rev-parse --abbrev-ref HEAD 2>/dev/null)
+#     zellij pipe "zjstatus::pipe::pipe_git::$b" >/dev/null 2>&1
+# end
+
+## fish x zellij: pane name @ current branch
+function __zj_pane_branch --on-event fish_prompt
+    set -q ZELLIJ_PANE_ID; or return
+    set -l b (git rev-parse --abbrev-ref HEAD 2>/dev/null)
+    set -l name (basename $PWD)
+    test -n "$b"; and set name "$name ($b)"
+    zellij action rename-pane --pane-id $ZELLIJ_PANE_ID "$name" >/dev/null 2>&1
+end
+
 # uv
 fish_add_path "{{ .chezmoi.homeDir }}/.local/bin"
 
