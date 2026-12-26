@@ -249,6 +249,23 @@ function __zj_pane_branch --on-event fish_prompt
     zellij action rename-pane --pane-id $ZELLIJ_PANE_ID "$name" >/dev/null 2>&1
 end
 
+function proxy
+    if test "$argv[1]" = off
+        set -e ALL_PROXY all_proxy HTTP_PROXY HTTPS_PROXY http_proxy https_proxy NO_PROXY no_proxy
+        echo "󰅛 Proxy off"
+    else
+        set -gx ALL_PROXY socks5h://127.0.0.1:64000
+        set -gx all_proxy $ALL_PROXY
+        set -gx HTTP_PROXY $ALL_PROXY
+        set -gx HTTPS_PROXY $ALL_PROXY
+        set -gx http_proxy $ALL_PROXY
+        set -gx https_proxy $ALL_PROXY
+        set -gx NO_PROXY localhost,127.0.0.1,::1
+        set -gx no_proxy $NO_PROXY
+        echo "󰱔 Proxy on"
+    end
+end
+
 # uv
 fish_add_path "{{ .chezmoi.homeDir }}/.local/bin"
 
