@@ -46,6 +46,12 @@
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>¯\_(ツ)_/¯</string>
+		<key>shortcut</key>
+		<string>:shrug:</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>---</string>
 		<key>shortcut</key>
 		<string>.-</string>
