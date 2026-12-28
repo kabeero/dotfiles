@@ -1,8 +1,25 @@
 if status is-interactive
-    alias ls="eza"
+    fish_add_path {$HOME}/.asdf/bin
+    fish_add_path {$HOME}/.cargo/bin
+    fish_add_path {$HOME}/.yarn/bin
+{{- if eq .chezmoi.os "darwin" }}
+    fish_add_path /opt/homebrew/bin
+{{- else if eq .chezmoi.os "linux" }}
+    test -d /home/linuxbrew/.linuxbrew/bin && fish_add_path /home/linuxbrew/.linuxbrew/bin
+{{- end }}
+    fish_add_path {$GOBIN}
+{{- if eq .chezmoi.os "darwin" }}
+    fish_add_path /Library/Tex/texbin/pdflatex
+{{- end }}
+
+    if command -q eza
+        alias ls="eza"
+        alias ll="ls -l --icons --git"
+    else
+        alias ll="ls -l"
+    end
     alias l="ls"
     alias l1="ls -1"
-    alias ll="ls -l --icons --git"
     alias less="less -R"
     alias r="ranger"
     alias y="yazi"
@@ -51,27 +68,20 @@ if status is-interactive
 
     # source {$HOME}/.asdf/asdf.fish
     # setup_fish
-    zellij setup --generate-completion fish | source
+    if command -q zellij
+        zellij setup --generate-completion fish | source
+    end
 
     # brew
     # source /opt/homebrew/opt/asdf/libexec/asdf.fish
     # eval "$(/opt/homebrew/bin/brew shellenv)"
 
-    fish_add_path {$HOME}/.asdf/bin
-    fish_add_path {$HOME}/.cargo/bin
-    fish_add_path {$HOME}/.yarn/bin
-{{- if eq .chezmoi.os "darwin" }}
-    fish_add_path /opt/homebrew/bin
-{{- else if eq .chezmoi.os "linux" }}
-    test -d /home/linuxbrew/.linuxbrew/bin && fish_add_path /home/linuxbrew/.linuxbrew/bin
-{{- end }}
-    fish_add_path {$GOBIN}
-{{- if eq .chezmoi.os "darwin" }}
-    fish_add_path /Library/Tex/texbin/pdflatex
-{{- end }}
-
-    starship init fish | source
-    zoxide init --cmd c fish | source
+    if command -q starship
+        starship init fish | source
+    end
+    if command -q zoxide
+        zoxide init --cmd c fish | source
+    end
     ## mise auto activate for fish?
     # mise activate | source
 
@@ -133,14 +143,16 @@ function e
 end
 
 # zellij
-function z
-    zellij ls -s | sort | awk '{printf "\033[32m%15s\033[0m\n", $1}'
-    alias z="zellij"
+if command -q zellij
+    function z
+        zellij ls -s | sort | awk '{printf "\033[32m%15s\033[0m\n", $1}'
+        alias z="zellij"
+    end
 end
 
 # zellij tab rename: update the zellij tab name with the current process name or pwd
 if status is-interactive
-    if type -q zellij
+    if command -q zellij
         # decided against this, as it makes tracking tabs very confusing
         # # pre-exec programs: we will lose context when they execute so capture them before
         # function zellij_tab_name_update_exe --on-event fish_preexec
@@ -225,12 +237,14 @@ end
 # end
 
 ## fish x zellij: pane name @ current branch
-function __zj_pane_branch --on-event fish_prompt
-    set -q ZELLIJ_PANE_ID; or return
-    set -l b (git rev-parse --abbrev-ref HEAD 2>/dev/null)
-    set -l name (basename $PWD)
-    test -n "$b"; and set name "$name ($b)"
-    zellij action rename-pane --pane-id $ZELLIJ_PANE_ID "$name" >/dev/null 2>&1
+if command -q zellij
+    function __zj_pane_branch --on-event fish_prompt
+        set -q ZELLIJ_PANE_ID; or return
+        set -l b (git rev-parse --abbrev-ref HEAD 2>/dev/null)
+        set -l name (basename $PWD)
+        test -n "$b"; and set name "$name ($b)"
+        zellij action rename-pane --pane-id $ZELLIJ_PANE_ID "$name" >/dev/null 2>&1
+    end
 end
 
 function proxy
