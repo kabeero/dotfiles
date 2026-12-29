@@ -70,12 +70,12 @@ in
       accordion-padding = 0;
 
       gaps = {
-        inner.horizontal = 6;
-        inner.vertical = 6;
-        outer.left = 2;
-        outer.bottom = 2;
-        outer.top = 2;
-        outer.right = 2;
+        inner.horizontal = 16;
+        inner.vertical = 16;
+        outer.left = 8;
+        outer.bottom = 8;
+        outer.top = 8;
+        outer.right = 8;
       };
 
       mode.main.binding = {
@@ -153,7 +153,10 @@ in
   # Border colors come from the stylix jankyborders target.
   services.jankyborders = {
     enable = true;
-    width = 6.0;
+    width = 3.0;
+    style = "round";
+    order = "above";
+    hidpi = true;
   };
 
   system.defaults = {

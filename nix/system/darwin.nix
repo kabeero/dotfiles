@@ -42,6 +42,21 @@
 
   security.pam.services.sudo_local.touchIdAuth = true;
 
+  services.karabiner-elements = {
+    enable = true;
+    # nix-darwin's module expects Karabiner 14.x's grabber/observer layout;
+    # nixpkgs ships 15.x which moved to Karabiner-Core-Service / SMAppService v2.
+    package = pkgs.karabiner-elements.overrideAttrs (
+      final: prev: {
+        version = "14.13.0";
+        src = pkgs.fetchurl {
+          url = "https://github.com/pqrs-org/Karabiner-Elements/releases/download/v${final.version}/Karabiner-Elements-${final.version}.dmg";
+          hash = "sha256-gmJwoht/Tfm5qMecmq1N6PSAIfWOqsvuHU8VDJY8bLw=";
+        };
+      }
+    );
+  };
+
   environment.systemPackages = with pkgs; [
     awscli2
     bat
@@ -67,10 +82,23 @@
     neovim
     nixfmt
     nodejs
+    obsidian
     opencode
     pandoc
+    # nixpkgs ships Raycast v2; pin to the latest v1 release.
+    (raycast.overrideAttrs (
+      final: prev: {
+        version = "1.104.39";
+        src = fetchurl {
+          name = "Raycast.dmg";
+          url = "https://releases.raycast.com/releases/${final.version}/download?build=arm";
+          hash = "sha256-qTCssD+hBMLZ4T+aVkCI12uq+t4jRGkbmvkKGYURtdw=";
+        };
+      }
+    ))
     ripgrep
     ssm-session-manager-plugin
+    trex
     unzip
     vim
     wget
