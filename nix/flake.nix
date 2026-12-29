@@ -17,6 +17,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nix-darwin = {
+      url = "github:nix-darwin/nix-darwin/master";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     hyprland.url = "github:hyprwm/Hyprland?ref=v0.55.0";
 
     hy3 = {
@@ -83,6 +88,16 @@
           ];
         };
 
+      };
+
+      darwinConfigurations = {
+        venturus = inputs.nix-darwin.lib.darwinSystem {
+          specialArgs = { inherit inputs; };
+          modules = [
+            ./system/darwin.nix
+            ./machines/venturus/configuration.nix
+          ];
+        };
       };
     };
 }

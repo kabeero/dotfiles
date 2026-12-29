@@ -1,0 +1,130 @@
+{
+  config,
+  lib,
+  pkgs,
+  inputs,
+  ...
+}:
+
+{
+  imports = [
+    inputs.home-manager.darwinModules.home-manager
+    inputs.stylix.darwinModules.stylix
+  ];
+
+  nixpkgs.hostPlatform = "aarch64-darwin";
+  nixpkgs.config.allowUnfree = true;
+  nixpkgs.overlays = [
+    inputs.self.overlays.default
+    (final: prev: {
+      zjstatus = inputs.zjstatus.packages.${prev.stdenv.hostPlatform.system}.default;
+    })
+  ];
+
+  # Determinate Nix owns the daemon and /etc/nix/nix.conf; nix-darwin must not manage them.
+  # Extra settings belong in /etc/nix/nix.custom.conf.
+  nix.enable = false;
+
+  system.primaryUser = "mkgz";
+  system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
+  system.stateVersion = 6;
+
+  users.users.mkgz = {
+    home = "/Users/mkgz";
+    description = "Kabeer";
+    shell = pkgs.fish;
+  };
+
+  programs.fish.enable = true;
+  environment.shells = [ pkgs.fish ];
+
+  environment.variables.EDITOR = "nvim";
+
+  security.pam.services.sudo_local.touchIdAuth = true;
+
+  environment.systemPackages = with pkgs; [
+    awscli2
+    bat
+    bun
+    chezmoi
+    curl
+    delta
+    difftastic
+    eza
+    fastfetch
+    fzf
+    gitFull
+    gitui
+    gnumake
+    gopls
+    htop
+    jq
+    jujutsu
+    k9s
+    kubectl
+    lazyjj
+    mise
+    neovim
+    nixfmt
+    nodejs
+    opencode
+    pandoc
+    ripgrep
+    ssm-session-manager-plugin
+    unzip
+    vim
+    wget
+    yq
+    yt-dlp
+    zoxide
+  ];
+
+  fonts.packages = with pkgs; [
+    dm-sans
+    figtree
+    jost
+    nerd-fonts.fira-code
+    nerd-fonts.geist-mono
+    nerd-fonts.hack
+    nerd-fonts.iosevka
+    nerd-fonts.jetbrains-mono
+    nerd-fonts.lilex
+    nerd-fonts.symbols-only
+    nerd-fonts.victor-mono
+    nunito-sans
+    (callPackage ./fonts/outfit.nix { })
+  ];
+
+  home-manager.useGlobalPkgs = true;
+  home-manager.useUserPackages = true;
+  # Pre-existing dotfiles (e.g. from chezmoi) are moved aside instead of aborting activation.
+  home-manager.backupFileExtension = "hm-backup";
+  home-manager.extraSpecialArgs = {
+    inherit inputs;
+    inherit (config.lib.stylix) colors;
+  };
+
+  home-manager.users."mkgz" = {
+    imports = [ ../home/darwin.nix ];
+  };
+
+  stylix.enable = true;
+  stylix.autoEnable = true;
+  # Temporary until upstream stylix bumps stylix/release.nix from 26.11 to 27.05
+  stylix.enableReleaseChecks = false;
+
+  stylix.fonts = with pkgs; {
+    serif = {
+      package = dejavu_fonts;
+      name = "DejaVu Serif";
+    };
+    sansSerif = {
+      package = dm-sans;
+      name = "DM Sans";
+    };
+    emoji = {
+      package = nerd-fonts.symbols-only;
+      name = "Symbols Nerd Font Mono";
+    };
+  };
+}

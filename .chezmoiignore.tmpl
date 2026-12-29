@@ -46,6 +46,17 @@ tools
 .config/kmonad
 {{- end }}
 
+{{- if eq .chezmoi.hostname "venturus" }}
+# Owned by home-manager on nix-darwin hosts (nix/home/base.nix):
+.config/btop
+.config/fish
+.config/git
+.config/kitty
+.config/yazi
+.config/zed
+.config/zellij
+{{- end }}
+
 # ---------------------------------------------------------------------------
 # State, history, session, cache, and template source files to NEVER sync:
 # ---------------------------------------------------------------------------
