@@ -1,0 +1,14 @@
+{
+  "version": "1.28b-mkgz.20261228",
+  "geckoVersion": "162.0.2",
+  "assets": {
+    "aarch64-darwin": {
+      "file": "zen.macos-universal.dmg",
+      "hash": "sha256-hn0G2RqZ7V3VEQVrHd7Fa293lqkDdliGlr8EZeVVbPk="
+    },
+    "x86_64-linux": {
+      "file": "zen.linux-x86_64.tar.xz",
+      "hash": "sha256-fH4yLN5pDuxBxf2JkvmmzEzf86kOAE5IPbh9ngDsPbI="
+    }
+  }
+}

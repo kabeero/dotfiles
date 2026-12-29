@@ -43,6 +43,18 @@ in
 {
   services.aerospace = {
     enable = true;
+    # nixpkgs ships 0.21.3, which predates the macOS 27.3 permission model ("System & App
+    # Protection Override"); 0.22.2+ is required. Drop once nixpkgs catches up.
+    package = pkgs.aerospace.overrideAttrs (
+      final: prev:
+      lib.optionalAttrs (lib.versionOlder prev.version "0.23.0-Beta") {
+        version = "0.23.0-Beta";
+        src = pkgs.fetchzip {
+          url = "https://github.com/nikitabobko/AeroSpace/releases/download/v${final.version}/AeroSpace-v${final.version}.zip";
+          hash = "sha256-4qrUipy0/Macwv6Pz3ByNPpT2m/kpl2kCj+QzeBvA44=";
+        };
+      }
+    );
     settings = {
       enable-normalization-flatten-containers = false;
       enable-normalization-opposite-orientation-for-nested-containers = false;

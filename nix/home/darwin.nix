@@ -6,6 +6,12 @@
     ./base.nix
   ];
 
+  home.packages = with pkgs; [
+    antigravity-cli
+  ];
+
+  programs.claude-code.enable = true;
+
   programs.direnv = {
     enable = true;
     nix-direnv.enable = true;

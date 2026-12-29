@@ -57,6 +57,7 @@
     {
       overlays.default = final: prev: {
         hypr-i3-move = final.callPackage ./pkgs/hypr-i3-move { };
+        zen-browser-mkgz = final.callPackage ./pkgs/zen-browser-mkgz { };
       };
 
       nixosConfigurations = {

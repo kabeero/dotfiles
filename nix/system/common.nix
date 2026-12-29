@@ -403,7 +403,7 @@ in
     };
     sansSerif = {
       package = dm-sans;
-      name = "DM Sans";
+      name = "DeepMind Sans";
     };
     emoji = {
       package = nerd-fonts.symbols-only;

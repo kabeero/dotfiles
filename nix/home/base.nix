@@ -14,6 +14,10 @@
 
   home.stateVersion = "25.11";
 
+  home.packages = with pkgs; [
+    zen-browser-mkgz
+  ];
+
   services.gpg-agent = {
     enable = true;
     defaultCacheTtl = 1800;
