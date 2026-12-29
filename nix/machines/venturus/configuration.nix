@@ -6,6 +6,8 @@
 }:
 
 {
+  system.primaryUser = "kabeer";
+
   networking.hostName = "venturus";
   networking.computerName = "venturus";
   networking.localHostName = "venturus";
@@ -17,7 +19,7 @@
     name = "GeistMono Nerd Font Mono";
   };
 
-  home-manager.users."mkgz" = {
+  home-manager.users.${config.system.primaryUser} = {
     imports = [ ./home.nix ];
   };
 }

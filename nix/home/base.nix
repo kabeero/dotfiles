@@ -13,7 +13,6 @@
   ];
 
   home.stateVersion = "25.11";
-  home.username = "mkgz";
 
   services.gpg-agent = {
     enable = true;

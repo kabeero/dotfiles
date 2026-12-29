@@ -8,6 +8,7 @@
     ./wm/hypr
   ];
 
+  home.username = "mkgz";
   home.homeDirectory = "/home/${config.home.username}";
   home.packages = with pkgs; [ ];
 

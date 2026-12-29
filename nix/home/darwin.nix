@@ -1,11 +1,10 @@
+# home.username and home.homeDirectory are derived by home-manager from users.users.<name>.
 { config, pkgs, ... }:
 
 {
   imports = [
     ./base.nix
   ];
-
-  home.homeDirectory = "/Users/${config.home.username}";
 
   programs.direnv = {
     enable = true;

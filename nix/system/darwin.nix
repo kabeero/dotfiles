@@ -25,12 +25,12 @@
   # Extra settings belong in /etc/nix/nix.custom.conf.
   nix.enable = false;
 
-  system.primaryUser = "mkgz";
   system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
   system.stateVersion = 6;
 
-  users.users.mkgz = {
-    home = "/Users/mkgz";
+  # The macOS account name differs per machine; each host sets system.primaryUser.
+  users.users.${config.system.primaryUser} = {
+    home = "/Users/${config.system.primaryUser}";
     description = "Kabeer";
     shell = pkgs.fish;
   };
@@ -104,7 +104,7 @@
     inherit (config.lib.stylix) colors;
   };
 
-  home-manager.users."mkgz" = {
+  home-manager.users.${config.system.primaryUser} = {
     imports = [ ../home/darwin.nix ];
   };
 
