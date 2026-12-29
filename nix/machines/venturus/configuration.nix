@@ -6,6 +6,10 @@
 }:
 
 {
+  imports = [
+    ../../system/aerospace.nix
+  ];
+
   system.primaryUser = "kabeer";
 
   networking.hostName = "venturus";
