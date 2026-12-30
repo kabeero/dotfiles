@@ -205,6 +205,12 @@ function fish_hybrid_key_bindings --description \
 end
 set -g fish_key_bindings fish_hybrid_key_bindings
 
+if status is-interactive
+    if command -q atuin
+        atuin init fish | source
+    end
+end
+
 function gpr
     set -l url "https://github.com/poolsideai/forge/pull/new/"(git rev-parse --abbrev-ref HEAD)
     if command -q xdg-open

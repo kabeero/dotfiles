@@ -59,6 +59,21 @@ npx skills update -g -y              # reinstall missing skills and update the r
 
 `npx skills install` won't work for this. It only restores a project-level `skills-lock.json`, not the global lock. `update -g` installs the latest upstream version of each skill, not the commit recorded in the lock.
 
+### Rclone (`gsync`)
+
+`~/.config/rclone/rclone.conf` is intentionally excluded from chezmoi because it holds live OAuth tokens. On a new machine, create the remote once and initialize any synced folders with `gsync` (which uses `~/.config/rclone/filters` deployed by chezmoi):
+
+```sh
+# Authenticate Google Drive (opens browser OAuth flow)
+rclone config create gdrive drive
+
+# Initial two-way sync for a folder pair
+gsync <local-dir> gdrive:<remote-dir> --resync
+
+# Subsequent syncs
+gsync <local-dir> gdrive:<remote-dir>
+```
+
 ## License
 
 Licensed under the [MIT License](LICENSE). Vendored third-party plugins and templates retain their respective licenses.

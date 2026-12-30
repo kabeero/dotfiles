@@ -39,7 +39,7 @@
     "session.export": "<leader>x",
     "session.copy": "none",
     "session.new": "<leader>n,<leader>t",
-    "session.list": "<leader>l",
+    "session.list": "<leader>o",
     "session.move": "<leader>w",
     "session.tab.next": "ctrl+l,ctrl+tab,alt+down",
     "session.tab.previous": "ctrl+h,ctrl+shift+tab,alt+up",

@@ -2,7 +2,6 @@
   "$schema": "https://opencode.ai/config.json",
   "plugins": ["superpowers@git+https://github.com/obra/superpowers.git", "opencode-antigravity-acp"],
   "worktree": { "directory": "~/Code/opencode/worktrees" },
-  // "skills": ["~/.local/share/antioch/plugins/prod/skills"],
   "policies": [
     // Never let a repo read SSH keys or touch files outside the workspace
     { "action": "tool.use", "resource": "read:*/.ssh/*", "effect": "deny" },

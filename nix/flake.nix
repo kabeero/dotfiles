@@ -56,6 +56,7 @@
     }@inputs:
     {
       overlays.default = final: prev: {
+        easy-move-resize = final.callPackage ./pkgs/easy-move-resize { };
         hypr-i3-move = final.callPackage ./pkgs/hypr-i3-move { };
         zen-browser-mkgz = final.callPackage ./pkgs/zen-browser-mkgz { };
       };

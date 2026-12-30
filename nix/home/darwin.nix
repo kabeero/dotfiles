@@ -2,32 +2,33 @@
 { config, pkgs, ... }:
 
 let
-  obsidianVaultDir = "${config.home.homeDirectory}/Notes/vault";
-  obsidianRemote = "gdrive:Notes/vault";
-
-  obsidianSync = pkgs.writeShellApplication {
-    name = "obsidian-sync";
-    runtimeInputs = [
-      pkgs.gnugrep
-      pkgs.rclone
-    ];
+  gsync = pkgs.writeShellApplication {
+    name = "gsync";
+    runtimeInputs = [ pkgs.rclone ];
     text = ''
-      # Skip quietly until the gdrive remote and local vault exist.
-      if ! rclone listremotes | grep -qx "gdrive:"; then
-        exit 0
-      fi
-      if [ ! -d "${obsidianVaultDir}" ]; then
-        exit 0
+      if [ "$#" -lt 2 ]; then
+        echo "Usage: gsync <local-dir> <remote> [rclone-bisync-args...]" >&2
+        exit 1
       fi
 
-      exec rclone bisync "${obsidianVaultDir}" "${obsidianRemote}" \
+      local_dir="$1"
+      remote="$2"
+      shift 2
+
+      filters_file="''${GSYNC_FILTERS_FILE:-${config.home.homeDirectory}/.config/rclone/filters}"
+      extra_args=()
+      if [ -f "$filters_file" ]; then
+        extra_args+=(--filters-file "$filters_file")
+      fi
+
+      exec rclone bisync \
+        "''${extra_args[@]}" \
         --create-empty-src-dirs \
         --resilient \
         --recover \
         --max-lock 2m \
         --conflict-resolve newer \
-        --exclude ".DS_Store" \
-        --exclude ".obsidian/workspace*.json" \
+        "$local_dir" "$remote" \
         "$@"
     '';
   };
@@ -39,21 +40,10 @@ in
 
   home.packages = with pkgs; [
     antigravity-cli
-    obsidianSync
+    gsync
     rclone
     utm
   ];
-
-  launchd.agents.obsidian-sync = {
-    enable = true;
-    config = {
-      ProgramArguments = [ "${obsidianSync}/bin/obsidian-sync" ];
-      StartInterval = 300;
-      RunAtLoad = true;
-      StandardOutPath = "${config.home.homeDirectory}/Library/Logs/obsidian-sync.log";
-      StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/obsidian-sync.err.log";
-    };
-  };
 
   programs.claude-code.enable = true;
 

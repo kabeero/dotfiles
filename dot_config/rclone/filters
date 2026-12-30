@@ -1,0 +1,13 @@
+# VCS
+- .git/**
+
+# macOS junk
+- .DS_Store
+- ._*
+- .Spotlight-V100/**
+- .Trashes/**
+- .fseventsd/**
+
+# Windows junk (optional)
+- Thumbs.db
+- desktop.ini

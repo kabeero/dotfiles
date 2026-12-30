@@ -49,6 +49,7 @@ tools
 {{- if eq .chezmoi.hostname "venturus" }}
 # Owned by home-manager / nix-darwin on nix-darwin hosts (nix/home/base.nix, nix/system/aerospace.nix):
 .config/aerospace
+.config/atuin
 .config/btop
 .config/fish
 .config/git
@@ -63,6 +64,8 @@ tools
 # ---------------------------------------------------------------------------
 
 # Shell history & variables
+.atuin/**
+.local/share/atuin/**
 .local/share/fish/**
 .config/fish/fish_variables
 .bash_history
@@ -104,6 +107,9 @@ tools
 # Tmux plugins runtime & resurrect sessions
 .tmux/resurrect/**
 .local/share/tmux/**
+
+# Rclone credentials (contains live OAuth refresh tokens)
+.config/rclone/rclone.conf
 
 # System & editor transient files
 **/.DS_Store

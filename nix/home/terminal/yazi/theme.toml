@@ -5,8 +5,8 @@
 
 [icon]
 prepend_dirs = [
-	{ name = "Applications", text = "󰀻", fg = "cyan" },
-	{ name = "Books", text = "", fg = "cyan" },
-	{ name = "Code", text = "", fg = "cyan" },
-	{ name = "Notes", text = "", fg = "cyan" },
+	{ name = "Applications", text = "\uf1b2", fg = "cyan" },
+	{ name = "Books", text = "", fg = "cyan" },
+	{ name = "Code", text = "", fg = "cyan" },
+	{ name = "Notes", text = "\U000f082e", fg = "cyan" },
 ]

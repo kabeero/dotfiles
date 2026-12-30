@@ -164,6 +164,18 @@ in
     };
   };
 
+  # Alt+drag moves windows, alt+right-drag resizes them (yabai mouse_modifier equivalent).
+  # Needs Accessibility permission; re-grant after the package version changes.
+  launchd.user.agents.easy-move-resize = {
+    serviceConfig = {
+      ProgramArguments = [
+        "${pkgs.easy-move-resize}/Applications/Easy Move+Resize.app/Contents/MacOS/Easy Move+Resize"
+      ];
+      RunAtLoad = true;
+      KeepAlive = true;
+    };
+  };
+
   # Border colors come from the stylix jankyborders target.
   services.jankyborders = {
     enable = true;
@@ -180,5 +192,8 @@ in
     dock.expose-group-apps = true;
     NSGlobalDomain.NSWindowShouldDragOnGesture = true;
     NSGlobalDomain.NSAutomaticWindowAnimationsEnabled = false;
+    CustomUserPreferences."org.dmarcotte.Easy-Move-Resize" = {
+      ModifierFlags = "ALT";
+    };
   };
 }
