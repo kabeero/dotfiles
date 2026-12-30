@@ -40,6 +40,7 @@
   xdg.configFile = {
     "yazi/yazi.toml".source = ./yazi.toml;
     "yazi/keymap.toml".source = ./keymap.toml;
+    "yazi/theme.toml".source = ./theme.toml;
     "yazi/theme-dark.toml".source = ./theme-dark.toml;
     "yazi/theme-light.toml".source = ./theme-light.toml;
   };

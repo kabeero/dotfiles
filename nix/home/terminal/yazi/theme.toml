@@ -1,0 +1,12 @@
+#:schema https://yazi-rs.github.io/schemas/theme.json
+
+# User overrides layered on top of Yazi's built-in theme-dark/theme-light presets.
+# NOTE: Yazi only reads `theme.toml` from the config dir — user `theme-{dark,light}.toml` are ignored.
+
+[icon]
+prepend_dirs = [
+	{ name = "Applications", text = "󰀻", fg = "cyan" },
+	{ name = "Books", text = "", fg = "cyan" },
+	{ name = "Code", text = "", fg = "cyan" },
+	{ name = "Notes", text = "", fg = "cyan" },
+]
