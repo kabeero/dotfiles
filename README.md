@@ -47,6 +47,18 @@ sudo darwin-rebuild switch --flake ./nix#venturus
 nix flake update --flake ./nix
 ```
 
+### Agent skills
+
+`dot_agents/dot_skill-lock.json` is the global [`skills`](https://github.com/vercel-labs/skills) lockfile. chezmoi deploys it to `~/.agents/.skill-lock.json`. To reinstall everything it lists into `~/.agents/skills`:
+
+```sh
+chezmoi apply                        # put the lockfile in place
+npx skills check -g                  # optional: list missing or outdated skills
+npx skills update -g -y              # reinstall missing skills and update the rest
+```
+
+`npx skills install` won't work for this. It only restores a project-level `skills-lock.json`, not the global lock. `update -g` installs the latest upstream version of each skill, not the commit recorded in the lock.
+
 ## License
 
 Licensed under the [MIT License](LICENSE). Vendored third-party plugins and templates retain their respective licenses.
