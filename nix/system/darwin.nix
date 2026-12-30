@@ -107,6 +107,8 @@
           url = "https://releases.raycast.com/releases/${final.version}/download?build=arm";
           hash = "sha256-qTCssD+hBMLZ4T+aVkCI12uq+t4jRGkbmvkKGYURtdw=";
         };
+        # v1 dmg is HFS+ (v2 is APFS); 7zz extracts it under the volume name.
+        sourceRoot = "Raycast/Raycast.app";
       }
     ))
     ripgrep

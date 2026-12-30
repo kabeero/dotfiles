@@ -16,5 +16,10 @@
     enable = true;
     latitude = 33.68;
     longitude = -117.83;
+    temperature = {
+      day = 5700;
+      night = 3500;
+    };
+    gamma = 0.8;
   };
 }

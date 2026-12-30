@@ -183,9 +183,11 @@ in
   # Border colors come from the stylix jankyborders target.
   services.jankyborders = {
     enable = true;
-    width = 3.0;
+    # Zen re-raises its window while typing, which flickers a border drawn above it.
+    # Drawn below, the window hides the inner half of the width.
+    width = 8.0;
     style = "round";
-    order = "above";
+    order = "below";
     hidpi = true;
   };
 

@@ -94,23 +94,23 @@ hl.bind(moveMod .. " + code:52", hl.dsp.window.move({ direction = "down" }))
 hl.bind(moveMod .. " + down", hl.dsp.window.move({ direction = "down" }))
 
 hl.bind(mod .. " + code:10", hl.dsp.focus({ workspace = 1 }))
-hl.bind(mod .. " + SHIFT + code:10", hl.dsp.window.move({ workspace = 1 }, { follow = false }))
+hl.bind(mod .. " + SHIFT + code:10", hl.dsp.window.move({ workspace = 1, follow = false }))
 hl.bind(mod .. " + code:11", hl.dsp.focus({ workspace = 2 }))
-hl.bind(mod .. " + SHIFT + code:11", hl.dsp.window.move({ workspace = 2 }, { follow = false }))
+hl.bind(mod .. " + SHIFT + code:11", hl.dsp.window.move({ workspace = 2, follow = false }))
 hl.bind(mod .. " + code:12", hl.dsp.focus({ workspace = 3 }))
-hl.bind(mod .. " + SHIFT + code:12", hl.dsp.window.move({ workspace = 3 }, { follow = false }))
+hl.bind(mod .. " + SHIFT + code:12", hl.dsp.window.move({ workspace = 3, follow = false }))
 hl.bind(mod .. " + code:13", hl.dsp.focus({ workspace = 4 }))
-hl.bind(mod .. " + SHIFT + code:13", hl.dsp.window.move({ workspace = 4 }, { follow = false }))
+hl.bind(mod .. " + SHIFT + code:13", hl.dsp.window.move({ workspace = 4, follow = false }))
 hl.bind(mod .. " + code:14", hl.dsp.focus({ workspace = 5 }))
-hl.bind(mod .. " + SHIFT + code:14", hl.dsp.window.move({ workspace = 5 }, { follow = false }))
+hl.bind(mod .. " + SHIFT + code:14", hl.dsp.window.move({ workspace = 5, follow = false }))
 hl.bind(mod .. " + code:15", hl.dsp.focus({ workspace = 6 }))
-hl.bind(mod .. " + SHIFT + code:15", hl.dsp.window.move({ workspace = 6 }, { follow = false }))
+hl.bind(mod .. " + SHIFT + code:15", hl.dsp.window.move({ workspace = 6, follow = false }))
 hl.bind(mod .. " + code:16", hl.dsp.focus({ workspace = 7 }))
-hl.bind(mod .. " + SHIFT + code:16", hl.dsp.window.move({ workspace = 7 }, { follow = false }))
+hl.bind(mod .. " + SHIFT + code:16", hl.dsp.window.move({ workspace = 7, follow = false }))
 hl.bind(mod .. " + code:17", hl.dsp.focus({ workspace = 8 }))
-hl.bind(mod .. " + SHIFT + code:17", hl.dsp.window.move({ workspace = 8 }, { follow = false }))
+hl.bind(mod .. " + SHIFT + code:17", hl.dsp.window.move({ workspace = 8, follow = false }))
 hl.bind(mod .. " + code:18", hl.dsp.focus({ workspace = 9 }))
-hl.bind(mod .. " + SHIFT + code:18", hl.dsp.window.move({ workspace = 9 }, { follow = false }))
+hl.bind(mod .. " + SHIFT + code:18", hl.dsp.window.move({ workspace = 9, follow = false }))
 
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { locked = true })
@@ -169,7 +169,7 @@ hl.config({
 			enabled = true,
 			gaps_out = 8,
 			height = 32,
-			indicator_gap = -6,
+			indicator_gap = 0, -- Hyprland >= 0.57 clamps this to 0..64 (was -6)
 			indicator_height = 6,
 			keep_upper_gap = true,
 			render_titles = false,

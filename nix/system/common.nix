@@ -23,9 +23,6 @@ in
     (final: prev: {
       zjstatus = inputs.zjstatus.packages.${prev.stdenv.hostPlatform.system}.default;
     })
-    (final: prev: {
-      hyprland = inputs.hyprland.packages.${prev.stdenv.hostPlatform.system}.hyprland;
-    })
   ];
 
   boot.loader.systemd-boot.enable = true;
@@ -215,12 +212,6 @@ in
     "flakes"
   ];
 
-  nix.settings = {
-    substituters = [ "https://hyprland.cachix.org" ];
-    trusted-substituters = [ "https://hyprland.cachix.org" ];
-    trusted-public-keys = [ "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc=" ];
-  };
-
   nix.gc = {
     automatic = true;
     dates = "weekly";
@@ -294,7 +285,6 @@ in
     powertop
     pulsemixer
     qemu
-    redshift
     ripgrep
     rofi
     slurp

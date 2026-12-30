@@ -22,13 +22,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    hyprland.url = "github:hyprwm/Hyprland?ref=v0.55.0";
-
-    hy3 = {
-      url = "github:outfoxxed/hy3?ref=hl0.55.0";
-      inputs.hyprland.follows = "hyprland";
-    };
-
     stylix = {
       url = "github:nix-community/stylix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -87,6 +80,16 @@
             ./machines/nebula/configuration.nix
             disko.nixosModules.disko
             ./machines/nebula/disko-config.nix
+          ];
+        };
+
+        neo = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+          modules = with inputs; [
+            ./system/common.nix
+            ./machines/neo/configuration.nix
+            disko.nixosModules.disko
+            ./machines/neo/disko-config.nix
           ];
         };
 

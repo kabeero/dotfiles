@@ -17,9 +17,7 @@
     package = null;
     portalPackage = null;
 
-    plugins = with inputs; [
-      hy3.packages.${pkgs.stdenv.hostPlatform.system}.hy3
-    ];
+    plugins = [ pkgs.hyprlandPlugins.hy3 ];
 
     extraConfig = builtins.readFile ./hyprland.lua;
 
