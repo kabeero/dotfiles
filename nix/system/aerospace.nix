@@ -11,6 +11,10 @@
 }:
 
 let
+  autoraise = pkgs.autoraise.override {
+    enableExperimentalFocusFirst = true;
+  };
+
   floating = [
     "^Activity Monitor$"
     "^Code$"
@@ -26,8 +30,6 @@ let
     "^Preview$"
     "^sioyek$"
     "^System Information$"
-    "^System Settings$"
-    "^System Preferences$"
     "^[zZ]athura$"
   ];
 
@@ -62,10 +64,6 @@ in
       # Binding names are QWERTY key positions; they are intentionally laid out for
       # Dvorak by physical key, so the "dvorak" preset must not be enabled.
       key-mapping.preset = "qwerty";
-
-      after-startup-command = [
-        "exec-and-forget ${pkgs.autoraise}/bin/autoraise"
-      ];
 
       accordion-padding = 0;
 
@@ -147,6 +145,22 @@ in
         (onApp "^Slack$" [ "move-node-to-workspace 5" ])
         (onApp "^Microsoft Teams" [ "move-node-to-workspace 4" ])
       ];
+    };
+  };
+
+  # Focus hovered windows without raising them, so floating windows aren't covered.
+  # Managed via launchd so AeroSpace restarts don't spawn duplicate instances.
+  launchd.user.agents.autoraise = {
+    serviceConfig = {
+      ProgramArguments = [
+        "${autoraise}/bin/autoraise"
+        "-delay"
+        "0"
+        "-focusDelay"
+        "1"
+      ];
+      RunAtLoad = true;
+      KeepAlive = true;
     };
   };
 

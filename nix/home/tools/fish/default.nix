@@ -2,7 +2,7 @@
 # │   fish   │
 # ╰──────────╯
 
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   programs.fish = {
@@ -128,16 +128,24 @@
           --convert-subs 'srt' \
           $argv
       '';
-
+    }
+    // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
+      pickcolor = ''
+        set -l rgb (osascript -e 'choose color' 2>/dev/null)
+        or return
+        set -l hex (echo $rgb | awk -F', ' '{printf "#%02x%02x%02x", int($1/257+0.5), int($2/257+0.5), int($3/257+0.5)}')
+        printf '%s' $hex | pbcopy
+        echo $rgb | awk -F', ' -v hex=$hex '{printf "\033[48;2;%d;%d;%dm    \033[0m %s (copied)\n", int($1/257+0.5), int($2/257+0.5), int($3/257+0.5), hex}'
+      '';
     };
-    interactiveShellInit = ''
+    # mkBefore: run these PATH tweaks before programs.mise's activation so mise tools win.
+    interactiveShellInit = lib.mkBefore ''
       set -g fish_greeting ""
       set -gx EDITOR nvim
       set -Ux GOPATH {$HOME}/code/go
       set -Ux GOBIN {$GOPATH}/bin
       set -Ux AWS_CLI_AUTO_PROMPT on-partial
       set -Ux ERL_AFLAGS "-kernel shell_history enabled"
-      set -Ux MISE_NO_NETWORK true
       set -q KREW_ROOT; and set -gx PATH $PATH $KREW_ROOT/.krew/bin; or set -gx PATH $PATH $HOME/.krew/bin
       set -g fish_key_bindings fish_hybrid_key_bindings
       fish_add_path {$HOME}/.asdf/bin
@@ -145,7 +153,6 @@
       fish_add_path {$HOME}/.yarn/bin
       fish_add_path {$HOME}/.local/bin
       fish_add_path {$GOBIN}
-      mise activate fish --no-hook-env | source
       zoxide init --cmd c fish | source
       if not set -q SSH_AUTH_SOCK
         eval (ssh-agent -c) >/dev/null

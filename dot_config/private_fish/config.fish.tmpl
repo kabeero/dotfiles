@@ -259,6 +259,16 @@ function proxy
         echo "󰱔 Proxy on"
     end
 end
+{{- if eq .chezmoi.os "darwin" }}
+
+function pickcolor
+    set -l rgb (osascript -e 'choose color' 2>/dev/null)
+    or return
+    set -l hex (echo $rgb | awk -F', ' '{printf "#%02x%02x%02x", int($1/257+0.5), int($2/257+0.5), int($3/257+0.5)}')
+    printf '%s' $hex | pbcopy
+    echo $rgb | awk -F', ' -v hex=$hex '{printf "\033[48;2;%d;%d;%dm    \033[0m %s (copied)\n", int($1/257+0.5), int($2/257+0.5), int($3/257+0.5), hex}'
+end
+{{- end }}
 
 # uv
 fish_add_path "{{ .chezmoi.homeDir }}/.local/bin"

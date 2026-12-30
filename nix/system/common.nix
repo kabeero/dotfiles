@@ -271,7 +271,6 @@ in
     kubectl
     lazyjj
     luarocks
-    mise
     mpd
     mpremote
     mpv

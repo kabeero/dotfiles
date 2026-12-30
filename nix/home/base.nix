@@ -26,6 +26,19 @@
 
   programs.btop.enable = true;
 
+  # Installs mise and activates it (with hook-env) in fish/bash/zsh.
+  programs.mise = {
+    enable = true;
+    enableFishIntegration = true;
+    # Keep ~/.config/mise/config.toml writable so `mise use -g` works;
+    # any globalConfig set here goes to conf.d/50-home-manager.toml instead.
+    mutableSettings = true;
+  };
+
+  home.sessionVariables = {
+    MISE_NO_NETWORK = "true";
+  };
+
   programs.starship = {
     enable = true;
     enableFishIntegration = true;

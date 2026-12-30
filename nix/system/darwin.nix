@@ -73,18 +73,22 @@
     gnumake
     gopls
     htop
+    iina
+    inkscape-with-extensions
     jq
     jujutsu
     k9s
     kubectl
     lazyjj
-    mise
+    mpv
     neovim
     nixfmt
+    nmap
     nodejs
     obsidian
     opencode
     pandoc
+    pastel
     # nixpkgs ships Raycast v2; pin to the latest v1 release.
     (raycast.overrideAttrs (
       final: prev: {
