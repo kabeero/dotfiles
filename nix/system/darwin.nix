@@ -42,6 +42,15 @@
 
   security.pam.services.sudo_local.touchIdAuth = true;
 
+  # TRex multi-region OCR capture shortcut (Cmd+Shift+2).
+  # Key name is hardcoded by TRex's KeyboardShortcuts library.
+  system.defaults.CustomUserPreferences."com.ameba.TRex" = {
+    KeyboardShortcuts_captureMultiRegion = builtins.toJSON {
+      carbonKeyCode = 19; # ANSI 2
+      carbonModifiers = 768; # Cmd (256) + Shift (512)
+    };
+  };
+
   services.karabiner-elements = {
     enable = true;
     # nix-darwin's module expects Karabiner 14.x's grabber/observer layout;

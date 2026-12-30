@@ -26,6 +26,7 @@ let
     "^IINA$"
     "^Intel Power Gadget$"
     "^Inkscape$"
+    "^kitty$"
     "^mpv$"
     "^Preview$"
     "^sioyek$"
@@ -58,6 +59,9 @@ in
       }
     );
     settings = {
+      config-version = 2;
+      persistent-workspaces = workspaces;
+
       enable-normalization-flatten-containers = false;
       enable-normalization-opposite-orientation-for-nested-containers = false;
 
