@@ -1,0 +1,9 @@
+{
+  "id": "transparent-ui",
+  "name": "Transparent UI",
+  "version": "1.0.0",
+  "minAppVersion": "1.13.0",
+  "description": "Makes the main window see-through, with a slider to set how much.",
+  "author": "Local",
+  "isDesktopOnly": true
+}
