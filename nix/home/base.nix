@@ -33,6 +33,7 @@
     enable = true;
     enableFishIntegration = true;
     settings = {
+      enter_accept = true; # enter runs the command, tab edits it
       sync_frequency = "5m";
       search_mode = "fuzzy";
       filter_mode = "global";
