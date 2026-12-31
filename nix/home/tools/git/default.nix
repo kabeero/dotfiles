@@ -46,6 +46,7 @@
         tool = "difftastic";
         conflictstyle = "zdiff3";
       };
+      pull.rebase = true;
       push = {
         default = "simple";
         autoSetupRemote = true;
