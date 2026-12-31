@@ -3,9 +3,11 @@
 {
   imports = [
     ./base.nix
+    ./browser/zen
     ./monitors/awww
     ./monitors/kanshi
     ./wm/hypr
+    ./wm/vicinae
   ];
 
   home.username = "mkgz";

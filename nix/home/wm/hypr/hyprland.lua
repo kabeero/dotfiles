@@ -2,7 +2,8 @@
 
 local fileManager = "dolphin"
 local terminal = "kitty"
-local menu = "rofi -show combi -theme " .. os.getenv("HOME") .. "/.config/rofi/launchers/type-6/style-1.rasi"
+-- local menu = "rofi -show combi -theme " .. os.getenv("HOME") .. "/.config/rofi/launchers/type-6/style-1.rasi"
+local menu = "vicinae toggle"
 
 local mod = "SUPER"
 local moveMod = "SUPER + SHIFT"
@@ -280,9 +281,25 @@ hl.window_rule({
 	opacity = "0.90 0.80 1.0",
 })
 
+hl.layer_rule({
+	name = "vicinae-blur",
+	match = {
+		namespace = "vicinae",
+	},
+	blur = true,
+	ignore_alpha = 0,
+})
+
+hl.layer_rule({
+	name = "vicinae-no-animation",
+	match = {
+		namespace = "vicinae",
+	},
+	no_anim = true,
+})
+
 -- Autostart
 -- (plugins are loaded by home-manager from `wayland.windowManager.hyprland.plugins`)
 hl.on("hyprland.start", function()
 	hl.exec_cmd("hypridle")
-	hl.exec_cmd("waybar")
 end)

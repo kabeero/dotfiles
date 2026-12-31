@@ -33,6 +33,8 @@
   };
   virtualisation.spiceUSBRedirection.enable = true;
 
+  services.power-profiles-daemon.enable = true;
+
   services.kmonad = {
     enable = true;
     keyboards = {
