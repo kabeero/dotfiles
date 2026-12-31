@@ -14,6 +14,7 @@
     ./terminal/zellij
     ./tools/fish
     ./tools/git
+    ./tools/gsync
     ./wm/stylix
     {
       # Set per host in machines/<host>/home.nix

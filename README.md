@@ -61,11 +61,21 @@ npx skills update -g -y              # reinstall missing skills and update the r
 
 ### Rclone (`gsync`)
 
-`~/.config/rclone/rclone.conf` is intentionally excluded from chezmoi because it holds live OAuth tokens. On a new machine, create the remote once and initialize any synced folders with `gsync` (which uses `~/.config/rclone/filters` deployed by chezmoi):
+`gsync` is a wrapper around `rclone bisync`, installed on all Nix hosts (`nix/home/tools/gsync`). It needs two things on a new machine: the filters deployed by chezmoi, and an rclone remote.
 
-```sh
+`~/.config/rclone/rclone.conf` is intentionally excluded from chezmoi because it holds live OAuth tokens, so create the remote once per machine. Use your own Google OAuth client ID and secret (kept in a password manager, never in this repo), since rclone's shared client ID is rate limited. See [rclone's guide](https://rclone.org/drive/#making-your-own-client-id) to create one.
+
+```fish
+# Deploy the shared filters
+chezmoi apply ~/.config/rclone/filters
+
+# Prompt for the OAuth client, keeping the values out of shell history (fish syntax)
+read -s -P 'client_id: ' client_id
+read -s -P 'client_secret: ' client_secret
+
 # Authenticate Google Drive (opens browser OAuth flow)
-rclone config create gdrive drive
+rclone config create gdrive drive client_id=$client_id client_secret=$client_secret >/dev/null
+set -e client_id client_secret
 
 # Initial two-way sync for a folder pair
 gsync <local-dir> gdrive:<remote-dir> --resync
