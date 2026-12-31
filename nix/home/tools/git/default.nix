@@ -16,11 +16,8 @@
     enable = true;
     lfs.enable = true;
     settings = {
-      user = {
-        useConfigOnly = true;
-        name = "M K Gharzai";
-        email = "kabeer@gharzai.net";
-      };
+      # Name and email come from ~/.gitconfig (chezmoi: dot_gitconfig).
+      user.useConfigOnly = true;
       alias = {
         l = "log --color --stat";
         ll = "log --color --stat -p";

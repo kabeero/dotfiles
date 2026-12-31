@@ -1,0 +1,4 @@
+{{- /* Private values: prompted once by `chezmoi init`, stored only in ~/.config/chezmoi/chezmoi.toml. */ -}}
+{{- $workEmail := promptStringOnce . "workEmail" "Work git email (blank for none)" "" -}}
+[data]
+    workEmail = {{ $workEmail | quote }}

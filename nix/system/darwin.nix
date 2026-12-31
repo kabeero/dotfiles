@@ -25,6 +25,27 @@
   # Extra settings belong in /etc/nix/nix.custom.conf.
   nix.enable = false;
 
+  # nix.gc is unavailable with nix.enable = false. Determinate collects unreferenced store
+  # paths itself, but old system generations stay pinned until they are pruned.
+  launchd.daemons.nix-prune-generations.serviceConfig = {
+    ProgramArguments = [
+      "/nix/var/nix/profiles/default/bin/nix-env"
+      "--profile"
+      "/nix/var/nix/profiles/system"
+      "--delete-generations"
+      "+5"
+    ];
+    StartCalendarInterval = [
+      {
+        Weekday = 0;
+        Hour = 12;
+        Minute = 0;
+      }
+    ];
+    StandardOutPath = "/var/log/nix-prune-generations.log";
+    StandardErrorPath = "/var/log/nix-prune-generations.log";
+  };
+
   system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
   system.stateVersion = 6;
 

@@ -81,7 +81,7 @@ in
       };
 
       mode.main.binding = {
-        alt-enter = "exec-and-forget ${pkgs.kitty}/bin/kitty --directory ~";
+        alt-enter = "exec-and-forget ${pkgs.kitty}/bin/kitty -1 --directory ~";
         alt-q = "close";
         alt-shift-o = "reload-config";
         alt-o = "mode resize";

@@ -1,0 +1,15 @@
+{{- /* An empty result means chezmoi does not create the file. */ -}}
+{{- with get . "workEmail" -}}
+[user]
+    name = Kabeer Gharzai
+    email = {{ . }}
+    signingKey = ~/.ssh/id_ecdsa.pub
+
+# Sign commits and tags with the SSH key above, in work repos only.
+[gpg]
+    format = ssh
+[commit]
+    gpgSign = true
+[tag]
+    gpgSign = true
+{{ end -}}

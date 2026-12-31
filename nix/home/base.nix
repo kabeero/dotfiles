@@ -15,6 +15,10 @@
     ./tools/fish
     ./tools/git
     ./wm/stylix
+    {
+      # Set per host in machines/<host>/home.nix
+      options.host.isLaptop = lib.mkEnableOption "laptop-specific behavior (e.g. battery in fastfetch)";
+    }
   ];
 
   home.stateVersion = "25.11";
@@ -42,14 +46,20 @@
 
   programs.btop.enable = true;
 
-  # Installs mise and activates it (with hook-env) in fish/bash/zsh.
+  # Installs mise. Fish uses shims rather than `mise activate`, which launches mise twice at
+  # startup and again on every prompt (~110ms per launch on darwin).
+  # Trade-off: no mise.toml [env] loading or `mise shell`.
   programs.mise = {
     enable = true;
-    enableFishIntegration = true;
+    enableFishIntegration = false;
     # Keep ~/.config/mise/config.toml writable so `mise use -g` works;
     # any globalConfig set here goes to conf.d/50-home-manager.toml instead.
     mutableSettings = true;
   };
+
+  programs.fish.interactiveShellInit = ''
+    fish_add_path --global --move --path {$HOME}/.local/share/mise/shims
+  '';
 
   home.sessionVariables = {
     MISE_NO_NETWORK = "true";

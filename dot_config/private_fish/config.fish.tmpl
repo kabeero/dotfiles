@@ -21,7 +21,6 @@ if status is-interactive
     alias l1="ls -1"
     alias less="less -R"
     alias r="ranger"
-    alias y="yazi"
     alias v="nvim"
     alias vim="nvim"
     alias vimdiff="nvim -d"
@@ -75,8 +74,21 @@ if status is-interactive
     ## emacs style
     # fish_default_key_bindings
 
-    # fastfetch --logo small --structure Uptime:Display:Memory:Swap:Disk:Battery:Network:LocalIP
-    fastfetch --logo small --structure Uptime:Display:Memory:Swap:Disk:Battery:LocalIP
+{{- /* Laptop = has a battery; checked when chezmoi renders this file, not at shell startup. */}}
+{{- $isLaptop := false }}
+{{- if eq .chezmoi.os "darwin" }}
+{{-   $isLaptop = contains "InternalBattery" (output "/usr/bin/pmset" "-g" "batt") }}
+{{- else if eq .chezmoi.os "linux" }}
+{{-   $isLaptop = not (empty (glob "/sys/class/power_supply/BAT*")) }}
+{{- end }}
+
+    # Keep in sync with nix/home/tools/fish/default.nix.
+    # Slow modules left out: Display (~14ms), CPUUsage (samples for ~250ms)
+{{- if $isLaptop }}
+    fastfetch --logo small --structure Loadavg:Memory:Disk:Battery:LocalIP
+{{- else }}
+    fastfetch --logo small --structure Uptime:Loadavg:Memory:Swap:Disk:LocalIP
+{{- end }}
 
 {{- if eq .chezmoi.os "darwin" }}
     # macos

@@ -87,6 +87,8 @@ keymap = [
     { on = "<C-h>",     run = "hidden toggle",                    desc = "Toggle the visibility of hidden files" },
     { on = "s",         run = "search --via=rg",                  desc = "Search files by content using ripgrep" },
     { on = "S",         run = "shell --block --confirm $SHELL",   desc = "Interactive shell" },
+    # quit to the parent shell (via the `y` wrapper) instead of nesting one, so zellij splits inherit this path
+    { on = "C",         run = "quit",                             desc = "Quit and cd shell here" },
     { on = "<C-s>",     run = "escape --search",                  desc = "Cancel the ongoing search" },
     # { on = "z",         run = "plugin fzf",                       desc = "Jump to a directory or reveal a file using fzf" },
     # { on = "Z",         run = "plugin zoxide",                    desc = "Jump to a directory using zoxide" },

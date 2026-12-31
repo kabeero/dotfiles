@@ -4,6 +4,17 @@
 
 { config, lib, pkgs, ... }:
 
+let
+  # No Display: probing it doubles fastfetch's runtime (~15ms -> ~29ms).
+  fastfetchModules =
+    lib.optional (!config.host.isLaptop) "Uptime"
+    # Loadavg, not CPUUsage: the latter samples over an interval (~250ms).
+    ++ [ "Loadavg" "Memory" ]
+    ++ lib.optional (!config.host.isLaptop) "Swap"
+    ++ [ "Disk" ]
+    ++ lib.optional config.host.isLaptop "Battery"
+    ++ [ "LocalIP" ];
+in
 {
   programs.fish = {
     enable = true;
@@ -138,7 +149,7 @@
         echo $rgb | awk -F', ' -v hex=$hex '{printf "\033[48;2;%d;%d;%dm    \033[0m %s (copied)\n", int($1/257+0.5), int($2/257+0.5), int($3/257+0.5), hex}'
       '';
     };
-    # mkBefore: run these PATH tweaks before programs.mise's activation so mise tools win.
+    # mkBefore: run these PATH tweaks before base.nix prepends the mise shims so mise tools win.
     interactiveShellInit = lib.mkBefore ''
       set -g fish_greeting ""
       set -gx EDITOR nvim
@@ -158,7 +169,7 @@
         eval (ssh-agent -c) >/dev/null
         ssh-add -q
       end
-      fastfetch --logo small --structure Uptime:Display:Memory:Swap:Disk:Battery:LocalIP
+      fastfetch --logo small --structure ${lib.concatStringsSep ":" fastfetchModules}
       echo -e "\n\x1b[38;2;0;112;248m"(date +%c)"\x1b[0m"
     '';
     plugins = [ ];

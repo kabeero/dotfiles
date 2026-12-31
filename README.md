@@ -39,9 +39,9 @@ sudo nixos-rebuild switch --flake ./nix#<host>
 
 # macOS (nix-darwin + home-manager), host: venturus
 # first run, with Determinate Nix installed:
-sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake ./nix#venturus
+sudo -H nix run nix-darwin/master#darwin-rebuild -- switch --flake ./nix#venturus
 # afterwards:
-sudo darwin-rebuild switch --flake ./nix#venturus
+sudo -H darwin-rebuild switch --flake ./nix#venturus
 
 # Update flake inputs
 nix flake update --flake ./nix

@@ -45,17 +45,26 @@ tools
 .config/kmonad
 {{- end }}
 
-{{- if eq .chezmoi.hostname "venturus" }}
-# Owned by home-manager / nix-darwin on nix-darwin hosts (nix/home/base.nix, nix/system/aerospace.nix):
-.config/aerospace
+{{- if has .chezmoi.hostname (list "venturus" "fluo" "navi" "nebula" "neo") }}
+# Owned by home-manager on all Nix hosts (nix/home); add new Nix hosts to the list above:
 .config/atuin
 .config/btop
 .config/fish
 .config/git
 .config/kitty
+.config/starship.toml
 .config/yazi
 .config/zed
 .config/zellij
+# Linux desktop only (nix/home/wm); already ignored on macOS above:
+.config/gtk-3.0
+.config/hypr
+.config/kanshi
+{{- end }}
+
+{{- if eq .chezmoi.hostname "venturus" }}
+# Owned by nix-darwin (nix/system/aerospace.nix):
+.config/aerospace
 {{- end }}
 
 # ---------------------------------------------------------------------------

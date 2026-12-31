@@ -1,0 +1,8 @@
+# Identity only (work profile also enables signing); everything else lives in ~/.config/git/config.
+[user]
+    name = M K Gharzai
+    email = kabeer@gharzai.net
+
+# Must stay below [user] so it wins. Git ignores the include if the file is missing.
+[includeIf "gitdir:~/Code/prime/"]
+    path = ~/.gitconfig-prime
