@@ -1,5 +1,7 @@
 [settings]
 idiomatic_version_file_enable_tools = ["terraform"]
+# Don't treat the chezmoi source copy of this config as a project config (untrusted -> breaks node shims)
+ignored_config_paths = ["~/Code/mkgz/dotfiles/dot_config/mise"]
 
 [tools]
 actionlint = "1.7.12"
