@@ -15,6 +15,7 @@
     ./tools/fish
     ./tools/git
     ./tools/gsync
+    ./tools/obsidian
     ./wm/stylix
     {
       # Set per host in machines/<host>/home.nix

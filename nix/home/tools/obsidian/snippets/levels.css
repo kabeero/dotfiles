@@ -1,0 +1,43 @@
+/* Variant 1: original palette (dark)
+body.theme-dark {
+  --h1-color: #8ae6de;
+  --h2-color: #0f80ff;
+  --h3-color: #b88cff;
+  --h4-color: #21ff80;
+  --h5-color: #f0d98c;
+  --h6-color: #e6e6e6;
+}
+*/
+
+/* Variant 2: Sherwin-Williams palette (dark)
+   Lightened from the paints; h4-h6 repeat h1-h3 in more vibrant versions */
+body.theme-dark {
+  --h1-color: #82b8b4; /* Cascades, SW 7623, #273e3e */
+  --h2-color: #6ba5c7; /* Rainstorm, SW 6230, #244653 */
+  --h3-color: #cf7a8c; /* Blackberry, SW 7577, #533640 */
+  --h4-color: #3fd6c8; /* vibrant Cascades */
+  --h5-color: #45b4f5; /* vibrant Rainstorm */
+  --h6-color: #ff6b88; /* vibrant Blackberry */
+}
+
+/* Variant 1: original palette (light)
+body.theme-light {
+  --h1-color: #007078;
+  --h2-color: #0059c9;
+  --h3-color: #7435c4;
+  --h4-color: #08753a;
+  --h5-color: #c24e00;
+  --h6-color: #4a4a4a;
+}
+*/
+
+/* Variant 2: Sherwin-Williams palette (light)
+   Slightly richer than the paints so the hues show up in text */
+body.theme-light {
+  --h1-color: #2b5f5a; /* Cascades */
+  --h2-color: #245a7a; /* Rainstorm */
+  --h3-color: #8a3048; /* Blackberry */
+  --h4-color: #00766a; /* vibrant Cascades */
+  --h5-color: #006fb0; /* vibrant Rainstorm */
+  --h6-color: #c8234c; /* vibrant Blackberry */
+}

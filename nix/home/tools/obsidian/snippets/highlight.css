@@ -1,0 +1,15 @@
+:root {
+  /* --highlight-primary: #4137ff; */
+  --highlight-primary: #21ff80;
+  --highlight-primary-text: #333;
+}
+
+::-moz-selection {
+  color: var(--highlight-primary-text) !important;
+  background: var(--highlight-primary) !important;
+}
+
+::selection {
+  color: var(--highlight-primary-text) !important;
+  background: var(--highlight-primary) !important;
+}
