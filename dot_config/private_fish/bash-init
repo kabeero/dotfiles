@@ -1,3 +1,5 @@
-if [[ $- == *i* ]] && [ -z "$FISH_VERSION" ] && command -v fish >/dev/null 2>&1; then
-    shopt -q login_shell && exec fish --login || exec fish
+if [[ $- == *i* ]] \
+   && [[ "$(ps -o comm= -p "$PPID" 2>/dev/null)" != *fish* ]] \
+   && command -v fish >/dev/null 2>&1; then
+    if shopt -q login_shell; then exec fish --login; else exec fish; fi
 fi
