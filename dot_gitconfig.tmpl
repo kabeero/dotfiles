@@ -3,6 +3,10 @@
     name = M K Gharzai
     email = kabeer@gharzai.net
 
+{{- with get . "workDir" }}
+
 # Must stay below [user] so it wins. Git ignores the include if the file is missing.
-[includeIf "gitdir:~/Code/prime/"]
-    path = ~/.gitconfig-prime
+# workDir comes from `chezmoi init` (.chezmoi.toml.tmpl); the trailing slash matches everything under it.
+[includeIf "gitdir:{{ trimSuffix "/" . }}/"]
+    path = ~/.gitconfig-work
+{{- end }}

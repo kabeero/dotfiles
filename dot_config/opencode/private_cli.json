@@ -3,13 +3,7 @@
   "experimental": { "new-designs": false },
   "leader": { "timeout": 2000 },
   "diffs": { "source": "turn", "wrap": "word" },
-  "session": {
-    "sidebar": "hide",
-    "scrollbar": true,
-    "thinking": "hide",
-    "submit_scroll": "keep",
-    "verbosity": "medium"
-  },
+  "session": { "sidebar": "hide", "scrollbar": true, "thinking": "hide", "submit_scroll": "keep", "verbosity": "low" },
   "animations": true,
   "tabs": { "layout": "horizontal", "indicators": "status" },
   "theme": { "name": "cursor", "mode": "system" },

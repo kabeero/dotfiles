@@ -163,21 +163,6 @@ vim.keymap.set("n", "<leader>gb", "<cmd>GitBlameToggle<cr>", { desc = "Git blame
 -- Toggle trouble
 vim.keymap.set("n", "<leader>Tt", vim.cmd.TroubleToggle, { desc = "Trouble toggle" })
 
--- Ranger
-vim.keymap.set("n", "<leader>fg", function()
-  Snacks.terminal(
-    { "ranger", Util.root() },
-    { esc_esc = false, ctrl_hjkl = false, size = { width = 0.7, height = 0.7 } }
-  )
-end, { desc = "Ranger (project)" })
-
-vim.keymap.set("n", "<leader>fG", function()
-  Snacks.terminal(
-    { "ranger", vim.uv.os_homedir() },
-    { esc_esc = false, ctrl_hjkl = false, size = { width = 0.7, height = 0.7 } }
-  )
-end, { desc = "Ranger (~)" })
-
 -- yazi
 vim.keymap.set("n", "<leader>fy", function()
   Snacks.terminal({ "yazi", Util.root() }, { esc_esc = false, ctrl_hjkl = false, size = { width = 0.7, height = 0.7 } })

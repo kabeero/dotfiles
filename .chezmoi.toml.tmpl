@@ -1,4 +1,8 @@
 {{- /* Private values: prompted once by `chezmoi init`, stored only in ~/.config/chezmoi/chezmoi.toml. */ -}}
 {{- $workEmail := promptStringOnce . "workEmail" "Work git email (blank for none)" "" -}}
+{{- $workDir := promptStringOnce . "workDir" "Work repos directory like ~/Code/work (blank for none)" "" -}}
+sourceDir = {{ .chezmoi.sourceDir | quote }}
+
 [data]
     workEmail = {{ $workEmail | quote }}
+    workDir = {{ $workDir | quote }}

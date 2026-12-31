@@ -37,7 +37,7 @@ if [[ "$layout" == 'NO' ]]; then
 	option_1=" Alacritty"
 	option_2=" Thunar"
 	option_3=" Geany"
-	option_4=" Ranger"
+	option_4=" Yazi"
 	option_5=" Vim"
 else
 	option_1=""
@@ -74,7 +74,7 @@ run_cmd() {
 	elif [[ "$1" == '--opt3' ]]; then
 		${polkit_cmd} geany
 	elif [[ "$1" == '--opt4' ]]; then
-		${polkit_cmd} alacritty -e ranger
+		${polkit_cmd} alacritty -e yazi
 	elif [[ "$1" == '--opt5' ]]; then
 		${polkit_cmd} alacritty -e vim
 	fi
