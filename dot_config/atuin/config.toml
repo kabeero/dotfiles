@@ -1,5 +1,7 @@
 # enter runs the command, tab edits it
 enter_accept = true
+# popup height; pty-proxy (started in config.fish) restores the output under it
+inline_height = 20
 sync_frequency = "5m"
 search_mode = "fuzzy"
 filter_mode = "global"

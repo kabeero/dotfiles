@@ -35,6 +35,7 @@
     enableFishIntegration = true;
     settings = {
       enter_accept = true; # enter runs the command, tab edits it
+      inline_height = 20; # popup height; pty-proxy (below) restores the output under it
       sync_frequency = "5m";
       search_mode = "fuzzy";
       filter_mode = "global";
@@ -59,9 +60,20 @@
     mutableSettings = true;
   };
 
-  programs.fish.interactiveShellInit = ''
-    fish_add_path --global --move --path {$HOME}/.local/share/mise/shims
-  '';
+  programs.fish.interactiveShellInit = lib.mkMerge [
+    # Must run first: it re-execs fish inside the proxy, so anything before it runs twice.
+    # That's why this isn't `atuin.settings.pty_proxy.enabled`, which starts it after the banner.
+    (lib.mkOrder 100 ''
+      source ${
+        pkgs.runCommand "atuin-pty-proxy.fish" { nativeBuildInputs = [ pkgs.writableTmpDirAsHomeHook ]; } ''
+          ${lib.getExe config.programs.atuin.package} pty-proxy init fish > "$out"
+        ''
+      }
+    '')
+    ''
+      fish_add_path --global --move --path {$HOME}/.local/share/mise/shims
+    ''
+  ];
 
   home.sessionVariables = {
     MISE_NO_NETWORK = "true";

@@ -11,6 +11,11 @@ if status is-interactive
     fish_add_path /Library/Tex/texbin/pdflatex
 {{- end }}
 
+    # Keep near the top: it re-execs fish inside the proxy, so anything before it runs twice.
+    if command -q atuin
+        atuin pty-proxy init fish 2>/dev/null | source
+    end
+
     if command -q eza
         alias ls="eza"
         alias ll="ls -l --icons --git"

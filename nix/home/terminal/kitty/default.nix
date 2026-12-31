@@ -25,6 +25,7 @@
       inactive_text_alpha = "0.7";
       hide_window_decorations = "titlebar-only";
       confirm_os_window_close = 2;
+      macos_quit_when_last_window_closed = true;
       tab_bar_edge = "top";
       tab_bar_style = "separator";
       tab_powerline_style = "round";
