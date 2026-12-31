@@ -43,6 +43,7 @@ in
     gsync
     rclone
     utm
+    zen-browser-mkgz
   ];
 
   programs.claude-code.enable = true;

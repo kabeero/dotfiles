@@ -326,6 +326,7 @@
         "nixpkgs": "nixpkgs",
         "stylix": "stylix",
         "tt-schemes": "tt-schemes",
+        "zen-browser": "zen-browser",
         "zjstatus": "zjstatus"
       }
     },
@@ -476,6 +477,29 @@
       "original": {
         "owner": "tinted-theming",
         "repo": "schemes",
+        "type": "github"
+      }
+    },
+    "zen-browser": {
+      "inputs": {
+        "home-manager": [
+          "home-manager"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797664886,
+        "narHash": "sha256-60FkVGkNY7EmI0/CUKT6E4lXSF+eZnD9Dm5SXwnEU0s=",
+        "owner": "kabeero",
+        "repo": "zen-browser-flake",
+        "rev": "b159575247958e8132f426a0fec7cc69304f49d2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kabeero",
+        "repo": "zen-browser-flake",
         "type": "github"
       }
     },

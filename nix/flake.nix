@@ -39,6 +39,12 @@
       # so following nixpkgs triggers a full Rust/WASM rebuild on every nixpkgs update.
       # inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    zen-browser = {
+      url = "github:kabeero/zen-browser-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
   };
 
   outputs =

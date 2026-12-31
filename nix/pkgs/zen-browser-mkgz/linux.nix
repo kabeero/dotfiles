@@ -2,7 +2,6 @@
 {
   lib,
   stdenv,
-  writeText,
   src,
   geckoVersion,
   meta,
@@ -38,10 +37,6 @@
 
 let
   libName = "zen-browser-mkgz";
-  # The fork has no update-signing key, so the built-in updater can only fail.
-  policies = writeText "zen-policies.json" (
-    builtins.toJSON { policies.DisableAppUpdate = true; }
-  );
 in
 stdenv.mkDerivation {
   pname = "zen-browser-mkgz-unwrapped";
@@ -99,8 +94,6 @@ stdenv.mkDerivation {
     mkdir -p "$out/lib/${libName}" "$out/bin"
     cp -r . "$out/lib/${libName}"
     ln -s "$out/lib/${libName}/zen" "$out/bin/zen"
-    mkdir -p "$out/lib/${libName}/distribution"
-    ln -s ${policies} "$out/lib/${libName}/distribution/policies.json"
     runHook postInstall
   '';
 

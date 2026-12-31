@@ -6,6 +6,9 @@
   callPackage,
   fetchurl,
   wrapFirefox,
+  cfg ? { },
+  extraPolicies ? { },
+  pkcs11Modules ? [ ],
 }:
 
 let
@@ -46,4 +49,10 @@ else
     {
       pname = "zen-browser-mkgz";
       inherit (sources) version;
+      inherit cfg pkcs11Modules;
+      extraPolicies = {
+        # The fork has no update-signing key, so the built-in updater can only fail.
+        DisableAppUpdate = true;
+      }
+      // extraPolicies;
     }

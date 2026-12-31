@@ -19,9 +19,6 @@
 
   home.stateVersion = "25.11";
 
-  # zen-browser-mkgz only ships release assets for some systems (see its sources.json).
-  home.packages = lib.optional (lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.zen-browser-mkgz) pkgs.zen-browser-mkgz;
-
   services.gpg-agent = {
     enable = true;
     defaultCacheTtl = 1800;
