@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# package.toml hash: {{ include "dot_config/yazi/package.toml" | sha256sum }}
+
+set -euo pipefail
+
+if command -v ya >/dev/null 2>&1; then
+    echo "Syncing Yazi plugins via ya pkg install..."
+    ya pkg install
+fi
