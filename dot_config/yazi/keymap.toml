@@ -2,8 +2,14 @@
 
 [mgr]
 prepend_keymap = [
-    # Close tab (or quit if last tab)
+    # Close tab / Quit / Shell
     { on = "q", run = "close", desc = "Close the current tab, or quit if it is last tab" },
+    # quit to the parent shell (via the `y` wrapper) instead of nesting one, so zellij splits inherit this path
+    { on = "C", run = "quit",  desc = "Quit and cd shell here" },
+    { on = "S", run = "shell --block --confirm $SHELL", desc = "Interactive shell" },
+
+    # Hidden files
+    { on = "<C-h>", run = "hidden toggle", desc = "Toggle the visibility of hidden files" },
 
     # Hopping & Navigation
     { on = ".",  run = "arrow prev",          desc = "Previous file" },
