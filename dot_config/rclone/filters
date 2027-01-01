@@ -1,6 +1,9 @@
 # VCS
 - .git/**
 
+# Obsidian
+- workspace.json*
+
 # macOS
 - .DS_Store
 - ._*
