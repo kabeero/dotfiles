@@ -1,0 +1,47 @@
+{
+  "settings": {
+    "migrated": 6,
+    "iconPacksPath": ".obsidian/icons",
+    "fontSize": 16,
+    "emojiStyle": "native",
+    "iconColor": null,
+    "recentlyUsedIcons": [
+      "LiPaintbrushVertical",
+      "LiPaperclip",
+      "LiListTodo",
+      "LiGamepadDirectional",
+      "LiActivity"
+    ],
+    "recentlyUsedIconsSize": 5,
+    "rules": [],
+    "extraMargin": {
+      "top": 0,
+      "right": 4,
+      "bottom": 0,
+      "left": 0
+    },
+    "iconInTabsEnabled": false,
+    "iconInTitleEnabled": false,
+    "iconInTitlePosition": "above",
+    "iconInFrontmatterEnabled": false,
+    "iconInFrontmatterFieldName": "icon",
+    "iconColorInFrontmatterFieldName": "iconColor",
+    "iconsBackgroundCheckEnabled": false,
+    "iconsInNotesEnabled": true,
+    "iconsInLinksEnabled": true,
+    "iconIdentifier": ":",
+    "lucideIconPackType": "native",
+    "debugMode": false,
+    "useInternalPlugins": false
+  },
+  "backup": "LiCloudSync",
+  "tokens": "LiKeySquare",
+  "prime": "LiActivity",
+  "pool": "LiActivity",
+  "templates": "LiStamp",
+  "cli": "LiCode2",
+  "projects": "LiGamepadDirectional",
+  "todo.md": "LiListTodo",
+  "auto": "LiPaperclip",
+  "ui": "LiPaintbrushVertical"
+}

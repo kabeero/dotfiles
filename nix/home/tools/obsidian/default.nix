@@ -2,9 +2,9 @@
 # │   obsidian   │
 # ╰──────────────╯
 
-# Obsidian plugins (pinned in pkgs/obsidian-plugins/sources.json) and CSS snippets.
-# Plugin binaries are symlinked read-only from /nix/store while each plugin's data.json
-# stays mutable inside the vault so UI edits and vault sync continue to work.
+# Obsidian plugins (pinned in pkgs/obsidian-plugins/sources.json), plugin data.json
+# configs, core JSON configs, and CSS snippets.
+# appearance.json and workspace*.json stay mutable inside the vault so UI edits work.
 {
   lib,
   pkgs,
@@ -15,6 +15,14 @@ let
   snippetFiles = lib.filterAttrs (
     name: type: type == "regular" && lib.hasSuffix ".css" name
   ) (builtins.readDir ./snippets);
+
+  configFiles = lib.filterAttrs (
+    name: type: type == "regular" && lib.hasSuffix ".json" name
+  ) (builtins.readDir ./config);
+
+  pluginDataDirs = lib.filterAttrs (
+    _: type: type == "directory"
+  ) (builtins.readDir ./plugins);
 in
 {
   # Keep Stylix from generating a read-only .obsidian/appearance.json (which would
@@ -36,14 +44,27 @@ in
         transparent-ui
       ];
 
-      # Deployed via extraFiles rather than cssSnippets so Home Manager does not
+      # Deployed via extraFiles rather than cssSnippets/app/hotkeys so Home Manager does not
       # overwrite .obsidian/appearance.json (theme, fonts, UI toggles) with a read-only symlink.
-      extraFiles = lib.mapAttrs' (
-        name: _:
-        lib.nameValuePair "snippets/${name}" {
-          source = ./snippets + "/${name}";
-        }
-      ) snippetFiles;
+      extraFiles =
+        (lib.mapAttrs' (
+          name: _:
+          lib.nameValuePair "snippets/${name}" {
+            source = ./snippets + "/${name}";
+          }
+        ) snippetFiles)
+        // (lib.mapAttrs' (
+          name: _:
+          lib.nameValuePair name {
+            source = ./config + "/${name}";
+          }
+        ) configFiles)
+        // (lib.mapAttrs' (
+          name: _:
+          lib.nameValuePair "plugins/${name}/data.json" {
+            source = ./plugins + "/${name}/data.json";
+          }
+        ) pluginDataDirs);
     };
 
     vaults."Notes/vault".enable = true;

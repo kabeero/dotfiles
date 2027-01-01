@@ -1,0 +1,18 @@
+/* Fixes for AnuPpuccin with Settings > Appearance > Translucent window.
+   Only applies while that setting is on. */
+
+body.is-translucent {
+  /* The theme expects the Style Settings plugin to set this.
+     0 = fully see-through, 1 = solid */
+  --anp-translucency-opacity: 0.2;
+}
+
+/* Dark mode needs more tint to keep text readable */
+body.is-translucent.theme-dark {
+  --anp-translucency-opacity: 0.45;
+}
+
+/* The theme leaves the note area solid */
+.is-translucent:not(.is-fullscreen) .workspace-split.mod-root .view-content {
+  background-color: transparent;
+}

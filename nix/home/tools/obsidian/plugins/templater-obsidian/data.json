@@ -1,0 +1,56 @@
+{
+  "data_version": 2,
+  "command_timeout": 5,
+  "templates_folder": "templates/templater",
+  "templates_pairs": [],
+  "trigger_on_file_creation_mode": "folder",
+  "only_trigger_for_matching_files": false,
+  "auto_jump_to_cursor": true,
+  "jump_to_cursor_after_file_name": false,
+  "shell_path": "",
+  "user_scripts_folder": "",
+  "folder_templates": [
+    {
+      "folder": "prime/meetings",
+      "template": "templates/templater/meeting.md"
+    },
+    {
+      "folder": "prime",
+      "template": "templates/templater/work.md"
+    },
+    {
+      "folder": "pool/meetings",
+      "template": "templates/templater/meeting.md"
+    },
+    {
+      "folder": "pool",
+      "template": "templates/templater/work.md"
+    },
+    {
+      "folder": "tokens",
+      "template": "templates/templater/token.md"
+    },
+    {
+      "folder": "projects",
+      "template": "templates/templater/project.md"
+    },
+    {
+      "folder": "cli",
+      "template": "templates/templater/cli.md"
+    }
+  ],
+  "file_templates": [],
+  "syntax_highlighting": true,
+  "syntax_highlighting_mobile": false,
+  "enabled_templates_hotkeys": [],
+  "startup_templates": [],
+  "intellisense_render": "1",
+  "ignore_folders_on_creation": [
+    {
+      "folder": "ui"
+    },
+    {
+      "folder": "auto"
+    }
+  ]
+}
