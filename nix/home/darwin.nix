@@ -12,8 +12,6 @@
     zen-browser-mkgz
   ];
 
-  programs.claude-code.enable = true;
-
   programs.direnv = {
     enable = true;
     nix-direnv.enable = true;

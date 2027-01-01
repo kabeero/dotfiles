@@ -47,6 +47,13 @@ sudo -H darwin-rebuild switch --flake ./nix#venturus
 nix flake update --flake ./nix
 ```
 
+On macOS, Determinate Nix owns `/etc/nix/nix.conf` (`nix.enable = false` in `nix/system/darwin.nix`), so add the Numtide binary cache for `llm-agents.nix` to `/etc/nix/nix.custom.conf`:
+
+```ini
+extra-substituters = https://cache.numtide.com
+extra-trusted-public-keys = niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=
+```
+
 ### Agent skills
 
 `dot_agents/dot_skill-lock.json` is the global [`skills`](https://github.com/vercel-labs/skills) lockfile. chezmoi deploys it to `~/.agents/.skill-lock.json`. To reinstall everything it lists into `~/.agents/skills`:

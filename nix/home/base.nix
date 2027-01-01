@@ -50,6 +50,8 @@
 
   programs.btop.enable = true;
 
+  programs.claude-code.enable = true;
+
   # Installs mise. Fish uses shims rather than `mise activate`, which launches mise twice at
   # startup and again on every prompt (~110ms per launch on darwin).
   # Trade-off: no mise.toml [env] loading or `mise shell`.

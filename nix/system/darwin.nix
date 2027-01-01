@@ -18,6 +18,11 @@
     inputs.self.overlays.default
     (final: prev: {
       zjstatus = inputs.zjstatus.packages.${prev.stdenv.hostPlatform.system}.default;
+      inherit (inputs.llm-agents.packages.${prev.stdenv.hostPlatform.system})
+        antigravity-cli
+        claude-code
+        opencode
+        ;
     })
   ];
 

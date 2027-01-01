@@ -45,6 +45,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
+
+    llm-agents = {
+      url = "github:numtide/llm-agents.nix";
+      # Intentionally not following nixpkgs to preserve cache.numtide.com binary cache hits.
+    };
   };
 
   outputs =
