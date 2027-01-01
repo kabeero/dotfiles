@@ -34,7 +34,7 @@
     "debugMode": false,
     "useInternalPlugins": false
   },
-  "backup": "LiCloudSync",
+  "sync": "LiCloudSync",
   "tokens": "LiKeySquare",
   "prime": "LiActivity",
   "pool": "LiActivity",

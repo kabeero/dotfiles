@@ -1,0 +1,53 @@
+{{- if not (has .chezmoi.hostname (list "venturus" "fluo" "navi" "nebula" "neo")) -}}
+#!/usr/bin/env bash
+# sources.json hash: {{ include "nix/pkgs/obsidian-plugins/sources.json" | sha256sum }}
+# transparent-ui hash: {{ include "nix/pkgs/obsidian-plugins/local/transparent-ui/main.js" | sha256sum }}-{{ include "nix/pkgs/obsidian-plugins/local/transparent-ui/manifest.json" | sha256sum }}
+
+set -euo pipefail
+
+if ! command -v jq >/dev/null 2>&1 || ! command -v curl >/dev/null 2>&1; then
+    echo "Skipping Obsidian plugins sync (requires jq and curl)."
+    exit 0
+fi
+
+SOURCES_JSON="{{ .chezmoi.sourceDir }}/nix/pkgs/obsidian-plugins/sources.json"
+LOCAL_PLUGINS_DIR="{{ .chezmoi.sourceDir }}/nix/pkgs/obsidian-plugins/local"
+OBSIDIAN_DIR="{{ .chezmoi.homeDir }}/Notes/vault/.obsidian"
+PLUGINS_DIR="${OBSIDIAN_DIR}/plugins"
+
+mkdir -p "${PLUGINS_DIR}"
+
+echo "Syncing Obsidian plugins from sources.json..."
+
+plugin_ids=()
+
+while IFS= read -r id; do
+    repo=$(jq -r --arg id "$id" '.[$id].repo' "$SOURCES_JSON")
+    version=$(jq -r --arg id "$id" '.[$id].version' "$SOURCES_JSON")
+    target_dir="${PLUGINS_DIR}/${id}"
+    mkdir -p "$target_dir"
+
+    echo "  -> ${id} (${version})"
+    while IFS= read -r file; do
+        url="https://github.com/${repo}/releases/download/${version}/${file}"
+        curl -fsSL "$url" -o "${target_dir}/${file}"
+    done < <(jq -r --arg id "$id" '.[$id].files | keys[]' "$SOURCES_JSON")
+
+    plugin_ids+=("$id")
+done < <(jq -r 'keys[]' "$SOURCES_JSON")
+
+if [[ -d "$LOCAL_PLUGINS_DIR" ]]; then
+    for local_dir in "${LOCAL_PLUGINS_DIR}"/*/; do
+        [[ -d "$local_dir" ]] || continue
+        id=$(basename "$local_dir")
+        target_dir="${PLUGINS_DIR}/${id}"
+        mkdir -p "$target_dir"
+        echo "  -> ${id} (local)"
+        cp -f "${local_dir}"* "${target_dir}/"
+        plugin_ids+=("$id")
+    done
+fi
+
+printf '%s\n' "${plugin_ids[@]}" | jq -R . | jq -s 'unique | sort' > "${OBSIDIAN_DIR}/community-plugins.json"
+echo "Obsidian plugins synced."
+{{- end }}
