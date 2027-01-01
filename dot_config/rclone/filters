@@ -1,13 +1,67 @@
 # VCS
 - .git/**
 
-# macOS junk
+# macOS
 - .DS_Store
 - ._*
 - .Spotlight-V100/**
 - .Trashes/**
 - .fseventsd/**
 
-# Windows junk (optional)
+# Windows
 - Thumbs.db
 - desktop.ini
+
+# Secrets & keys
++ .env.example
++ .env.template
+- .env
+- .env.*
+- *.pem
+- *.key
+- *.p12
+- *.pfx
+- *.pkcs12
+- *.jks
+- *.kdbx
+- id_rsa*
+- id_ed25519*
+- .netrc
+- .npmrc
+- .pypirc
+- *.tfstate
+- *.tfstate.*
+- .ssh/**
+- .gnupg/**
+- .aws/**
+
+# Python
+- .venv/**
+- venv/**
+- __pycache__/**
+- *.pyc
+- .pytest_cache/**
+- .mypy_cache/**
+- .ruff_cache/**
+- .tox/**
+
+# Node / JS / TS
+- node_modules/**
+- .next/**
+- .nuxt/**
+- .turbo/**
+- .parcel-cache/**
+
+# Other ecosystems
+- .direnv/**
+- .terraform/**
+- .gradle/**
+- target/**
+
+# Temp & caches
+- .cache/**
+- *.tmp
+- *.swp
+- *.swo
+- *~
+- *.log
