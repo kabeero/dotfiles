@@ -77,6 +77,7 @@ prepend_keymap = [
     { on = [ "g", ">" ], run = "cd ~/Code/mkgz/dotfiles", desc = "Go to dotfiles" },
     { on = [ "g", "n" ], run = "cd ~/Notes/vault",        desc = "Go to ~/Notes/vault" },
     { on = [ "g", "o" ], run = "cd ~/Documents",          desc = "Go to ~/Documents" },
+    { on = [ "g", "/" ], run = "cd /",                    desc = "Go to /" },
 
     # Tabs
     { on = "t",         run = "tab_create --current",     desc = "Create a new tab with CWD" },
