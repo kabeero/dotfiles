@@ -1,12 +1,33 @@
 #:schema https://yazi-rs.github.io/schemas/theme.json
 
-# User overrides layered on top of Yazi's built-in theme-dark/theme-light presets.
-# NOTE: Yazi only reads `theme.toml` from the config dir — user `theme-{dark,light}.toml` are ignored.
+# Adaptive ANSI theme (works in both dark and light terminal modes)
 
-[icon]
-prepend_dirs = [
-	{ name = "Applications", text = "\uf1b2", fg = "cyan" },
-	{ name = "Books", text = "", fg = "cyan" },
-	{ name = "Code", text = "", fg = "cyan" },
-	{ name = "Notes", text = "\U000f082e", fg = "cyan" },
-]
+[tabs]
+active   = { fg = "lightgreen", bg = "reset", bold = true }
+inactive = { fg = "green", bg = "reset", dim = true }
+
+sep_inner = { open = " ", close = " " }
+sep_outer = { open = "", close = "" }
+
+[mgr]
+cwd          = { fg = "blue", bold = true }
+border_style = { fg = "darkgray" }
+
+# Softer top-right counters (no solid background blocks)
+count_copied   = { fg = "green", bg = "reset", bold = true }
+count_cut      = { fg = "red", bg = "reset", bold = true }
+count_selected = { fg = "yellow", bg = "reset", bold = true }
+
+[mode]
+normal_main = { fg = "green", bg = "reset", bold = true }
+normal_alt  = { fg = "blue", bg = "reset", dim = true }
+
+select_main = { fg = "magenta", bg = "reset", bold = true }
+select_alt  = { fg = "blue", bg = "reset", dim = true }
+
+unset_main  = { fg = "red", bg = "reset", bold = true }
+unset_alt   = { fg = "blue", bg = "reset", dim = true }
+
+[status]
+sep_left  = { open = "", close = "" }
+sep_right = { open = "", close = "" }
