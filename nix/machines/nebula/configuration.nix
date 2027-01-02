@@ -69,4 +69,7 @@
     group = "media";
     extraGroups = [ "media" ];
   };
+
+  # merged with the groups from system/common.nix
+  users.users.mkgz.extraGroups = [ "media" ];
 }
