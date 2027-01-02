@@ -1,0 +1,33 @@
+{{- if not (has .chezmoi.hostname (list "venturus" "fluo" "navi" "nebula" "neo")) -}}
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+if ! command -v curl >/dev/null 2>&1; then
+    echo "Skipping Zellij plugins sync (requires curl)."
+    exit 0
+fi
+
+# Set to "latest" or a specific release tag (e.g. "v0.22.0").
+# Changing this value triggers chezmoi to re-run this script.
+ZJSTATUS_VERSION="latest"
+
+PLUGINS_DIR="{{ .chezmoi.homeDir }}/.config/zellij/plugins"
+TARGET="${PLUGINS_DIR}/zjstatus.wasm"
+
+if [[ "${ZJSTATUS_VERSION}" == "latest" ]]; then
+    URL="https://github.com/dj95/zjstatus/releases/latest/download/zjstatus.wasm"
+else
+    URL="https://github.com/dj95/zjstatus/releases/download/${ZJSTATUS_VERSION}/zjstatus.wasm"
+fi
+
+mkdir -p "${PLUGINS_DIR}"
+
+echo "Downloading zjstatus (${ZJSTATUS_VERSION}) to ${TARGET}..."
+tmp_file="$(mktemp "${TARGET}.XXXXXX")"
+trap 'rm -f "${tmp_file}"' EXIT
+
+curl -fsSL "${URL}" -o "${tmp_file}"
+mv -f "${tmp_file}" "${TARGET}"
+echo "zjstatus.wasm downloaded."
+{{- end }}
